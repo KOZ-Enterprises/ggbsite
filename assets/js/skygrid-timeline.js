@@ -12,7 +12,9 @@
     };
     chart.querySelectorAll('.sg-mark').forEach(mark => {
         mark.addEventListener('pointermove', e => show(mark, e.clientX, e.clientY));
-        mark.addEventListener('pointerleave', hide);
+        mark.addEventListener('pointerleave', () => {
+            if (document.activeElement !== mark) hide();
+        });
         mark.addEventListener('focus', () => {
             const rect = mark.getBoundingClientRect();
             show(mark, rect.right, rect.bottom);
@@ -20,5 +22,15 @@
         mark.addEventListener('blur', hide);
     });
     chart.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
-    window.addEventListener('scroll', hide, true);
+    window.addEventListener('scroll', () => {
+        const mark = document.activeElement;
+        if (mark && chart.contains(mark) && mark.matches('.sg-mark')) {
+            const rect = mark.getBoundingClientRect();
+            if (rect.bottom > 0 && rect.top < innerHeight && rect.right > 0 && rect.left < innerWidth) {
+                show(mark, rect.right, rect.bottom);
+                return;
+            }
+        }
+        hide();
+    }, true);
 })();

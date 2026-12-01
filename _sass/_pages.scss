@@ -807,12 +807,17 @@
 .sg-mark {
     grid-row: 1;
     align-self: center;
-    height: 12px;
-    background: var(--track);
+    height: 32px;
+    position: relative;
     z-index: 1;
-    &[data-kind="bar"] { margin: 0 3px; border-radius: 4px; }
-    &[data-kind="buy"], &[data-kind="gate"] { width: 12px; justify-self: center; transform: rotate(45deg); box-shadow: 0 0 0 2px $c-surface; }
-    &[data-kind="gate"] { background: $c-surface; border: 2px solid var(--track); }
+    &::before { content: ''; position: absolute; inset: 10px 0; background: var(--track); border-radius: 4px; }
+    &:hover::before { outline: 1px solid $c-ink; }
+    &[data-kind="bar"] { margin: 0 3px; }
+    &[data-kind="buy"], &[data-kind="gate"] {
+        width: 32px; justify-self: center;
+        &::before { inset: 10px; border-radius: 0; transform: rotate(45deg); box-shadow: 0 0 0 2px $c-surface; }
+    }
+    &[data-kind="gate"]::before { background: $c-surface; border: 2px solid var(--track); }
     &:focus-visible { outline: 2px solid $c-ink; outline-offset: 4px; }
 }
 .sg-price { grid-row: 1; align-self: center; justify-self: start; margin-left: calc(50% + 14px); white-space: nowrap; font-family: $font-mono; font-size: 11px; color: $c-ink; }
@@ -828,3 +833,34 @@
     th { font-family: $font-mono; color: $c-body-dim; }
 }
 .sg-tooltip { position: fixed; pointer-events: none; z-index: 100; max-width: min(300px, calc(100vw - 32px)); padding: $space-2; border: 1px solid $c-border; border-radius: $radius-surface; background: $c-surface-deep; color: $c-ink; font-size: 14px; line-height: 1.5; }
+
+// Mobile reads the same activities as a list; the full stage grid is opt-in.
+.sg-view-control, .sg-mobile-detail { display: none; }
+.skygrid-chart {
+    @include respond-to(mobile) {
+        .sg-view-control { display: flex; align-items: center; gap: $space-1; min-height: $touch-min; margin: $space-2 0; cursor: pointer; }
+        .sg-view-toggle { width: 24px; height: 24px; accent-color: $c-accent; }
+        &:not(:has(.sg-view-toggle:checked)) {
+            .sg-legend { display: none; }
+            .sg-roadmap {
+                overflow: visible;
+                .sg-grid { min-width: 0; }
+                .sg-axis, .sg-cells { display: none; }
+                .sg-row:not(.sg-axis) { display: block; padding: $space-2 0; }
+                .sg-label { font-size: 16px; font-weight: 600; padding: 0; color: $c-ink; }
+                .sg-ms { position: static; width: auto; }
+                .sg-mobile-detail { display: block; }
+                .sg-mobile-detail p { margin: $space-1 0 0; font-size: 14px; }
+            }
+        }
+        .sg-table {
+            .sg-scroll { overflow: visible; }
+            table { min-width: 0; }
+            thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+            tbody, tr, td { display: block; }
+            tr { padding: $space-2 0; border-top: 1px solid $c-border; }
+            td { border: 0; padding: $space-1 0; overflow-wrap: anywhere; }
+            td::before { content: attr(data-label); display: block; color: $c-body-dim; font-family: $font-mono; font-size: 12px; }
+        }
+    }
+}
