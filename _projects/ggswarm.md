@@ -26,16 +26,16 @@ resources:
 
 ## Current Phase: Simulation and Planning (Post-Capstone)
 
-After the capstone I asked how real drone swarms get built. Three
-independent surveys agreed: swarms that work in the field run on
-predictable, checkable planning code, not end-to-end learning. So the plan
-changed. A deterministic plan-and-certify core comes first. It assigns
+After the capstone, three independent surveys led me to choose
+predictable, checkable planning code as the foundation for a real swarm.
+They ruled out end-to-end learning as the primary approach. I’m starting
+with a deterministic plan-and-certify core. It assigns
 drones to formation slots, plans the transitions and proves them safe
 before anything flies. Online decentralized replanning comes next, behind
 a safety filter, and the GATv2[^gatv2]/PPO[^ppo] policy from the capstone
 runs behind that filter as a challenger, benchmarked against the classical
 methods. Hardware goes Crazyflie indoors first, then an ArduPilot outdoor
-drone. Simulation and planning are active. The rover remains the main bench build, with physical swarm work following the single-aircraft and simulation milestones.
+drone. Simulation and planning are active. The rover remains my main bench build. Physical swarm work follows the single-aircraft and simulation milestones.
 
 ### Cinematic Trailer
 
@@ -121,15 +121,15 @@ in simulation.
 
 ## Archived Milestone: Academic Capstone (v1.0.0)
 
-This section preserves the original research and simulation work completed for my Computer Science Capstone at CSUMB.
+I completed the original research and simulation work for my Computer Science Capstone at CSUMB.
 
 ### Project Overview
 
-The capstone addressed a critical bottleneck in the deployment of unmanned aerial vehicle swarms by tackling the inherent vulnerabilities found in centralized control architectures. The project proposed a fully decentralized coordination framework where global formation behavior emerges naturally from local agent interactions.
+For the capstone, I proposed a fully decentralized coordination framework to address vulnerabilities in centralized control of unmanned aerial vehicle swarms. Global formation behavior emerges from local agent interactions.
 
 ### Technical Architecture
 
-The architecture was split into the **Brain** (GATv2 spatial reasoning) and the **Muscles** (MINCO[^minco] trajectory optimization), unified by a GNSC 5-Layer model.
+I split the architecture into the Brain (GATv2 spatial reasoning) and the Muscles (MINCO[^minco] trajectory optimization), connected through a GNSC 5-Layer model.
 
 #### GNSC 5-Layer Architecture
 
@@ -152,17 +152,17 @@ flowchart BT
 
 ### Capstone Timeline & Simulation Performance
 
-The simulation phase leveraged **NVIDIA Isaac Lab**[^isaaclab] for GPU-accelerated physics, achieving high-fidelity results in formation stability and obstacle avoidance.
+I used NVIDIA Isaac Lab[^isaaclab] for GPU-accelerated physics, with high-fidelity simulation of formation stability and obstacle avoidance.
 
-* **Mean Formation Error**: < 0.1m during steady flight.
-* **Success Rate**: > 95% across randomized obstacle-dense environments.
+* Mean Formation Error: < 0.1m during steady flight.
+* Success Rate: > 95% across randomized obstacle-dense environments.
 
 #### Capstone Timeline
 
-* **Weeks 1–4**: Proposal and Plan (Completed)
-* **Weeks 5–11**: Core Development (Brain/Muscles) (Completed)
-* **Weeks 12–15**: Stress Testing and Showcase Prep (Completed)
-* **Week 16**: Capstone Festival Delivery (Completed April 2026)
+* Weeks 1 to 4: Proposal and Plan (Completed)
+* Weeks 5 to 11: Core Development (Brain/Muscles) (Completed)
+* Weeks 12 to 15: Stress Testing and Showcase Prep (Completed)
+* Week 16: Capstone Festival Delivery (Completed April 2026)
 
 ## References
 

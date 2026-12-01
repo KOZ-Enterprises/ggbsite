@@ -21,12 +21,12 @@ tools:
 ## Project Overview
 
 A custom-built quadcopter for learning airframe design, embedded firmware
-and flight control hands-on. This is an optional branch of
+and flight control hands-on. I’ve parked this optional branch of
 [ggSkyGrid](/projects/ggskygrid/). The main autonomy path uses a Crazyflie
 for early physical flight, so it does not depend on this custom controller.
 
 The name is a *Tron* nod: Bit is Flynn's little hovering companion.
-The milestones below describe the custom build if I return to it.
+If I return to the custom build, I’ll follow these milestones.
 
 ### Roadmap & Development Phases
 
@@ -116,16 +116,15 @@ The milestones below describe the custom build if I return to it.
 
 ## Technical Approach
 
-- **Frame**: Custom chassis designed in SolidWorks/Onshape
-- **Flight Controller**: Arduino/ESP32-based with PlatformIO toolchain
-- **Control Software**: C++ firmware for motor control,
+- Frame: Custom chassis designed in SolidWorks/Onshape
+- Flight Controller: Arduino/ESP32-based with PlatformIO toolchain
+- Control Software: C++ firmware for motor control,
   sensor fusion, and PID stabilization
-- **Remote Controller**: Separate custom-built controller
+- Remote Controller: Separate custom-built controller
   with its own hardware and software stack
 
 ## Connection to GG Swarm
 
 The rover's firmware, IMU and radio-link lessons carry into this custom
-flight-control project if I return to it. The main autonomy path instead
-starts physical flight with one Crazyflie. Swarm work builds on a checked
+flight-control project if I return to it. Swarm work builds on a checked
 planning core and repeatable single-aircraft missions.

@@ -33,8 +33,8 @@ tools:
 A ground rover with four independently steered wheels (Ackermann, crab and
 spin-in-place modes). An STM32 Blue Pill runs the rover; an Arduino Pro
 Micro reads a PS4 controller and talks to it over XBee radios. It is the
-first rung of my drone projects: learn firmware, IMU drift, motor control
-and a failsafe radio link where a mistake doesn't crash.
+first step in my drone projects: I can learn firmware, IMU drift, motor
+control and a failsafe radio link safely on the ground.
 
 ### Roadmap & Development Phases
 
@@ -97,18 +97,19 @@ and a failsafe radio link where a mistake doesn't crash.
 
 ## Technical Approach
 
-- **Compute**: STM32 Blue Pill on the rover, Arduino Pro Micro in the
+- Compute: STM32 Blue Pill on the rover, Arduino Pro Micro in the
   remote, linked by XBee radios
-- **Input**: PS4 controller for manual driving
-- **Drive**: four driven wheels, each steered by its own servo
+- Input: PS4 controller for manual driving
+- Drive: four driven wheels, each steered by its own servo
   (motor driver still being chosen)
-- **Chassis**: 3D-printed custom frame
-- **Software**: C++ firmware for motor control and
+- Chassis: 3D-printed custom frame
+- Software: C++ firmware for motor control and
   wireless command parsing
 
 ## Connection to GG Swarm
 
-Like ggSkybit, my hobby drone, this rover is a stepping stone toward
-real-world autonomous coordination. The plan is to apply
-navigation and consensus algorithms developed in simulation
-to physical ground-based platforms.
+This rover is the first hardware project on my autonomy path. After safe
+remote driving, I’ll move to ROS 2 and simulation, then one Crazyflie, then
+rover mapping and coordinated flight. I plan to apply navigation and
+consensus algorithms developed in simulation to physical ground-based
+platforms. ggSkybit, my hobby drone, remains an optional branch.
