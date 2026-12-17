@@ -35,7 +35,7 @@ bottom, which links back. Live examples: `_projects/ggbleed.md`,
   (`...a lab rig.[^b10]`). It renders as `[n]`. Reuse the key for every
   citation of the same source; kramdown numbers by first use and adds one
   back-link per citation. Write footnotes only as `[^key]`, never as `<sup>`.
-- **Key:** a short lowercase slug: the source's ID where one exists (ggResearch
+- **Key:** a short lowercase slug: the source's ID where one exists (PackMind
   IDs such as `b3` and `p5` on ggBleed/ggPack, matching that repo's own sources
   file) or the method name (`gatv2`, `ppo`).
 - **List:** every definition sits at the very end of the file under a final
@@ -47,7 +47,7 @@ bottom, which links back. Live examples: `_projects/ggbleed.md`,
     page relies on a specific value.
   - Link preference: DOI (`[doi:10.x/y](https://doi.org/10.x/y)`), then arXiv,
     then the publisher's or agency's official URL. Link only open, public
-    copies: no paywalled copy, local path or tailnet-only ggResearch site.
+    copies: no paywalled copy, local path or tailnet-only PackMind site.
 - **Verify before publishing:** resolve every DOI or URL and check title,
   authors, year, volume and pages against the record
   (`curl -sLH 'Accept: application/vnd.citationstyles.csl+json' https://doi.org/<doi>`).
