@@ -23,6 +23,7 @@ rover: /projects/rover/
 smartmirror: /projects/smartmirror/
 smart-mirror: /projects/smartmirror/
 ggtrader: /projects/ggtrader/
+rectifier: /projects/ggtrader/
 
 # Category and topic tags -> hub pages
 hobby-projects: /projects/
