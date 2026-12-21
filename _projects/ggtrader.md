@@ -1,9 +1,8 @@
 ---
 layout: project
 title: "Rectifier"
-image: "/assets/imgs/project/rectifier.svg"
+card_image: "/assets/imgs/project/rectifier.svg"
 description: "Using free data, can I build a strategy that beats buying and holding SPY after trading costs and taxes?"
-objective: "Find a trading rule that still works on data I haven’t used to develop it."
 status: "active"
 status_detail: "Research in progress · Paper trading paused"
 order: 1
@@ -16,25 +15,32 @@ tools:
   - name: "Rust"
 ---
 
+<figure>
+  <img src="{{ '/assets/imgs/project/rectifier-data-coverage.png' | relative_url }}" width="1200" height="660"
+       alt="Horizontal bars compare the original stock sample, the stocks found in both months, and the stocks with all four measures." />
+  <figcaption>
+    <strong>What a 99.8% match rate missed.</strong> In the June 30, 2023 sample, I found 3,326 of
+    3,333 stocks in both May and June. Just 1,771 (53.1% of the original sample) had all four measures.
+    <a href="{{ '/assets/imgs/project/rectifier-data-coverage.png' | relative_url }}">Open the full-size chart</a>.
+    <a href="{% post_url 2026-12-20-what-a-99-8-percent-match-rate-missed %}">Read the data coverage write-up</a>.
+  </figcaption>
+</figure>
+
 ## Why I built it
 
 I started ggTrader to automate trading. A bot can follow a bad rule just
 as reliably as a good one. I’m still working on the rule.
 
-I use SPY, a fund that tracks the S&P 500, as the comparison. I give both
-portfolios the same starting cash and the same dates. Once I account for trading
-costs and taxes, how much money is left in each? How far did each fall along
-the way?
+I’m looking for a rule that still works on data I haven’t used to develop it.
 
 ## How I test an idea
 
-If a company reported its results in March, a January trade can't use them.
-If it went out of business in June, it still belongs in the January test.
-I check both before I trust the results.
-
-Once I've used a period to adjust a rule, I can't use that same period to
-tell me how well it works on new data. I keep those results so I can see
-what changed and why.
+<ol class="architecture-flow" aria-label="Rectifier research workflow">
+  <li><strong>Build the historical sample</strong> A company that went out of business in June still belongs in the January test.</li>
+  <li><strong>Check what I could have known</strong> A January trade can only use figures available in January. I also track which stocks disappear when I require complete records.</li>
+  <li><strong>Compare with SPY</strong> Give the strategy and the S&amp;P 500 fund the same starting cash and dates. Compare what’s left after modeled costs and taxes and how far each portfolio fell along the way.</li>
+  <li><strong>Save a fresh period for the final test</strong> Keep the results used to tune the rule, then check whether it holds up on dates the rule has never seen.</li>
+</ol>
 
 ## Research roadmap
 
