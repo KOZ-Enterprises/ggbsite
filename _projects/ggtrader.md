@@ -1,13 +1,14 @@
 ---
 layout: project
 title: "Rectifier"
-image: "/assets/imgs/project/ggtrader-logo.png"
+image: "/assets/imgs/project/rectifier.svg"
 description: "Using free data, can I build a strategy that beats buying and holding SPY after trading costs and taxes?"
 objective: "Find a trading rule that still works on data I haven’t used to develop it."
 status: "active"
 status_detail: "Research in progress · Paper trading paused"
 order: 3
 project-tag: "rectifier"
+tags: [rectifier, algorithmic-trading, backtesting, research]
 tools:
   - name: "Python"
   - name: "VectorBT"
