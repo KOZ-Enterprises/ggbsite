@@ -1,7 +1,7 @@
 ---
 layout: project
 title: "HexMaster"
-card_image: "/assets/imgs/project/hexmaster-logo.png"
+card_image: "/assets/imgs/project/hexmaster-card.svg"
 description: "A Discord bot that turns Foxhole stockpile screenshots into inventory records players can search and compare."
 status: "dormant"
 status_detail: "Paused · Guild testing and verification"
