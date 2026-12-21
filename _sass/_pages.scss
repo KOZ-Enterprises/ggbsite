@@ -38,6 +38,7 @@
 
 // ---- Home: featured project hero -------------------------------------------
 .feature-hero {
+    @include blueprint-grid($grid-pitch-band);
     position: relative;
     min-height: 430px;
     border: 1px solid $c-border;

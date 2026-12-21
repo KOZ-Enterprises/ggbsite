@@ -87,7 +87,7 @@ Responsive rules live **with** their component, nested via `respond-to()`: a sin
 
 **Radius:** `$radius-surface` (6px, cards/bands/media), `$radius-chip` (3px, chips/pills/markers), `$radius-mark` (12px, the nav logo frame), plus exactly two `// OPTICAL`-marked px literals in `_nav.scss` where the value tracks a sibling dimension instead — `grep -rn "border-radius:[^;]*px" _sass/` finds exactly these two.
 
-**Grid:** `blueprint-grid()` appears in exactly three places, the header band (`$grid-pitch-band`, 40px) and the two media backplates `.card-media` / `.wide-card-media` (`$grid-pitch-media`, 32px), and nowhere else.
+**Grid:** `blueprint-grid()` uses `$grid-pitch-band` (40px) for the header band and the homepage feature. The media backplates `.card-media` and `.wide-card-media` use `$grid-pitch-media` (32px).
 
 Both scales are enforced mechanically (see Enforcement below), not by a list of exempt selectors — an earlier spec draft named ten by hand, and the mechanical rules subsumed all ten plus nine it had missed. Full rules: `docs/superpowers/specs/2026-09-17-page-consistency-design.md`.
 
