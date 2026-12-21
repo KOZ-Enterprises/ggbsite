@@ -60,7 +60,7 @@ what changed and why.
 <span class="phase-badge">Next test</span>
 <span class="status-tag" data-status="planned"><span class="status-dot"></span>Planned</span>
 </div>
-<h3 class="phase-title">Double the trading costs</h3>
-<p class="phase-details">I’ll double the estimated trading costs for the portfolios that make the cut and for SPY. I want to see if that changes which one I’d pick.</p>
+<h3 class="phase-title">Stress-test shortlisted portfolios</h3>
+<p class="phase-details">I doubled the estimated trading costs in the SPY/GLD experiment. Next I’ll repeat that check on the shortlisted portfolios and SPY to see if it changes which portfolio I’d pick.</p>
 </div>
 </div>

@@ -173,6 +173,7 @@
 .page-body .footnotes {
     font-size: $text-excerpt;
     line-height: 1.65;
+    overflow-wrap: anywhere;
 
     li {
         margin-bottom: $space-1;

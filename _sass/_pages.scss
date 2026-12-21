@@ -11,7 +11,7 @@
 
 @use "tokens" as *;
 
-// ---- Home: actions ---------------------------------------------------------
+// ---- Page header actions (Home and Projects) --------------------------------
 // The intro band uses the shared page-header spacing in _layout.scss.
 .intro-actions {
     display: flex;
@@ -672,28 +672,6 @@
 // ---- Tag page --------------------------------------------------------------
 .tag-hash {
     color: $c-accent;
-}
-
-// ggSkyGrid entrance on the project index.
-.skygrid-feature {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: $space-4;
-    padding: $space-4;
-    margin-bottom: $space-4;
-    border: 1px solid $c-border;
-    border-radius: $radius-surface;
-    background: $c-surface;
-    h2 { margin: 0 0 $space-1; }
-    p { max-width: 65ch; margin: 0; }
-    .page-kicker { margin-bottom: $space-1; }
-    .btn-ghost { flex-shrink: 0; }
-    @include respond-to(mobile) {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: $space-3;
-    }
 }
 
 // ggSkyGrid's public learning path, read in order at every screen width.

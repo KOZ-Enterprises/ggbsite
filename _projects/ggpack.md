@@ -104,9 +104,9 @@ validation.
 
 ## Validation
 
-A built-in `validate` command compares the model with three published cases: a ground
-reference case,[^p5] a second ground point,[^p18] and two cruise cases.[^p9] Tolerances are
-the published mean deviations of an independent model of the same system.[^p19]
+A built-in `validate` command compares the model with a ground reference case,[^p5]
+a second ground point,[^p18] and two cruise conditions.[^p9] Tolerances are the
+published mean deviations of an independent model of the same system.[^p19]
 
 Current state, stated plainly: **the pack is not yet calibrated.** Of 19 accuracy checks,
 4 are within tolerance (including shaft speed in both ground cases), the cruise

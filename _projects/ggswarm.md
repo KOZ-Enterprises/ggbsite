@@ -2,7 +2,7 @@
 layout: project
 skygrid_member: true
 title: "SkyFlies"
-image: "/assets/imgs/project/ggswarm-logo.png"
+image: "/assets/imgs/project/skyflies.png"
 description: "Decentralized drone-swarm research, moving from a simulated RL capstone toward a real swarm built on a certifiable planning core."
 objective: "Build a legitimate decentralized swarm: a deterministic plan-and-certify core first, then online replanning behind a safety filter, with the learned GATv2/PPO policy benchmarked as a challenger."
 status: "active"
@@ -28,24 +28,25 @@ resources:
 
 After the capstone, three independent surveys led me to choose
 predictable, checkable planning code as the foundation for a real swarm.
-They ruled out end-to-end learning as the primary approach. I’m starting
-with a deterministic plan-and-certify core. It assigns
-drones to formation slots, plans the transitions and proves them safe
-before anything flies. Online decentralized replanning comes next, behind
-a safety filter, and the GATv2[^gatv2]/PPO[^ppo] policy from the capstone
-runs behind that filter as a challenger, benchmarked against the classical
-methods. Hardware goes Crazyflie indoors first, then an ArduPilot outdoor
-drone. Simulation and planning are active. The rover remains my main bench build. Physical swarm work follows the single-aircraft and simulation milestones.
+The first version of that planner is built in Cleared. It assigns
+formation slots and checks proposed routes against separation and motion
+limits. The next test is to compare planned and simulated flight paths in
+CrazySim. The rover remains my main bench build.
 
-### Cinematic Trailer
+The [linked research repo](https://github.com/garykuepper/ggSwarm) tracks the
+learned GATv2[^gatv2]/PPO[^ppo] policy from the capstone and work on decentralized
+coordination. I plan to benchmark that policy against the deterministic planner.
+Physical swarm work follows simulation and single-aircraft tests.
 
-Cut from twenty clips captured in Phase 5 of the capstone: decentralized
-GATv2/PPO policies holding formation, avoiding obstacles and coordinating
-in simulation.
+### Capstone Trailer
+
+The original GG Swarm trailer uses twenty clips from Phase 5 of the capstone.
+It shows the learned policy holding formation, avoiding obstacles and
+coordinating in simulation.
 
 <!-- markdownlint-disable MD033 -->
 <div align="center">
-<iframe width="560" height="315" src="https://www.youtube.com/embed/toPCBIbLLLM?si=Oy1DaxqxORCvJR57" title="GG Swarm cinematic trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/toPCBIbLLLM?si=Oy1DaxqxORCvJR57" title="GG Swarm capstone simulation trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 <!-- markdownlint-enable MD033 -->
 

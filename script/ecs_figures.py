@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Site figures for the ggBleed and ggPack project pages, drawn in the site palette.
+"""Site figures for the c0ldbleed project, drawn in the site palette.
 
 Runs against the live models, so re-run it when results change:
 
   uv run --project ~/ggPack python script/ecs_figures.py
 
 ggPack's environment also installs ggBleed (editable path dependency), so one run covers both.
-Writes assets/imgs/project/ggbleed-mission.png and ggpack-validation.png.
+The published plots use ggBleed db4914e and ggPack 5df0dc6.
+Writes the mission, validation, and card PNGs under assets/imgs/project/.
 """
 
 from pathlib import Path
@@ -88,9 +89,23 @@ def bleed_figure():
         fig,
         ax,
         "Outlet temperature holds the published band in climb and cruise",
-        "Sensed precooler outlet, ggBleed reference mission. Dips below at idle in descent.",
+        "c0ldbleed reference mission. Outlet temperature dips below the band at idle in descent.",
     )
     fig.savefig(OUT / "ggbleed-mission.png")
+    plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(6, 4.5), dpi=140)
+    fig.subplots_adjust(left=0.21, right=0.93, top=0.78, bottom=0.21)
+    fig.text(
+        0.21, 0.87, "Precooler outlet temperature", color=INK, fontsize=19, fontweight="bold"
+    )
+    ax.axhspan(390, 440, color=BAND, lw=0, zorder=0)
+    ax.plot(t, sensed, color=SERIES[0], lw=2.5, zorder=3)
+    ax.set(xlim=(0, 600), ylim=(300, 520), xticks=[0, 300, 600], yticks=[300, 390, 440, 520])
+    ax.set_xlabel("Mission time (s)", fontsize=16)
+    ax.set_ylabel("Temperature (°F)", fontsize=16)
+    ax.tick_params(labelsize=15)
+    fig.savefig(OUT / "c0ldbleed-card.png")
     plt.close(fig)
 
 
@@ -145,7 +160,7 @@ def pack_figure():
         fig,
         ax,
         f"{n_in} of {len(res)} published-case checks within tolerance",
-        "ggPack vs two published ground cases. Negative means the model runs cold.",
+        "Pack model vs. two published ground cases. Negative means the model runs cold.",
     )
     fig.savefig(OUT / "ggpack-validation.png")
     plt.close(fig)
@@ -154,4 +169,4 @@ def pack_figure():
 if __name__ == "__main__":
     bleed_figure()
     pack_figure()
-    print("wrote", OUT / "ggbleed-mission.png", OUT / "ggpack-validation.png")
+    print(f"Wrote the c0ldbleed figures and thumbnail under {OUT}")
