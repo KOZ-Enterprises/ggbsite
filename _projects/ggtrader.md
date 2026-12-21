@@ -6,7 +6,7 @@ description: "Using free data, can I build a strategy that beats buying and hold
 objective: "Find a trading rule that still works on data I haven’t used to develop it."
 status: "active"
 status_detail: "Research in progress · Paper trading paused"
-order: 3
+order: 1
 project-tag: "rectifier"
 tags: [rectifier, algorithmic-trading, backtesting, research]
 tools:

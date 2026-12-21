@@ -1,13 +1,13 @@
 ---
 layout: project
-title: "Gary Gigabytes Website"
+title: "Gary Gigabytes"
 image: "/assets/imgs/ggbytes/ggbytes-card-2026-09.png"
 description: "A technical portfolio and a central hub for documenting my engineering journey."
 objective: "Develop a high-performance, responsive workstation for documenting CS and Engineering projects with a focus on modularity and technical aesthetics."
 status: "active"
-status_detail: "Phase 8 · Workstation & Optimization"
+status_detail: "Engineering portfolio and research log"
 project-tag: "gary-gigabytes"
-order: 0
+order: 5
 tools: 
   - name: "Jekyll"
   - name: "CSS"

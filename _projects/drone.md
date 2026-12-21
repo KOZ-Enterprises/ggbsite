@@ -1,13 +1,13 @@
 ---
 layout: project
 skygrid_member: true
-title: "ggSkybit"
+title: "SkyBit"
 image: "/assets/imgs/project/drone2.png"
 description: "A custom quadcopter for exploring airframe design, embedded firmware and flight control."
-objective: "Build a custom quadcopter to learn flight control, as a separate branch of the ggSkyGrid autonomy path."
+objective: "Build a custom quadcopter to learn flight control, as a separate branch of the SkyGrid autonomy path."
 status: "dormant"
 status_detail: "Parked · optional flight-control branch"
-order: 10
+order: 8
 project-tag: "drone"
 tools: 
   - name: "Solidworks"
@@ -22,7 +22,7 @@ tools:
 
 A custom-built quadcopter for learning airframe design, embedded firmware
 and flight control hands-on. I’ve parked this optional branch of
-[ggSkyGrid](/projects/ggskygrid/). The main autonomy path uses a Crazyflie
+[SkyGrid](/projects/ggskygrid/). The main autonomy path uses a Crazyflie
 for early physical flight, so it does not depend on this custom controller.
 
 The name is a *Tron* nod: Bit is Flynn's little hovering companion.
@@ -123,7 +123,7 @@ If I return to the custom build, I’ll follow these milestones.
 - Remote Controller: Separate custom-built controller
   with its own hardware and software stack
 
-## Connection to GG Swarm
+## Connection to SkyFlies
 
 The rover's firmware, IMU and radio-link lessons carry into this custom
 flight-control project if I return to it. Swarm work builds on a checked

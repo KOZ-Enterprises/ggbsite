@@ -11,13 +11,12 @@ Project detail page.
 {%- endcomment -%}
 
 {%- comment -%}
-Related-post matching is deliberately the same OR that the previous layout
-used — tag match OR title match. Narrowing it to tags alone silently drops
-entries for projects whose posts were only ever matched by title.
+Match the post's project ID, tags, or title. The project ID keeps dated
+posts in the log when the project gets a new display name.
 {%- endcomment -%}
 {%- assign log_count = 0 -%}
 {%- for p in site.posts -%}
-{%- if p.tags contains page.project-tag or p.title contains page.title -%}
+{%- if p.tags contains page.project-tag or p.title contains page.title or page.project-tag and p.project-tag == page.project-tag -%}
 {%- assign log_count = log_count | plus: 1 -%}
 {%- endif -%}
 {%- endfor -%}
@@ -41,7 +40,7 @@ entries for projects whose posts were only ever matched by title.
         </span>
     </div>
     {% if page.skygrid_member %}
-    <p class="project-family"><a href="{{ '/projects/ggskygrid/' | relative_url }}">Part of ggSkyGrid · See the connected roadmap →</a></p>
+    <p class="project-family"><a href="{{ '/projects/ggskygrid/' | relative_url }}">Part of SkyGrid · See the connected roadmap →</a></p>
     {% endif %}
     <h1 class="page-title">{{ page.title }}</h1>
     {% if page.description %}
@@ -79,7 +78,7 @@ entries for projects whose posts were only ever matched by title.
         {% if log_count > 0 %}
         <ul class="log-list">
             {% for post in site.posts %}
-            {% if post.tags contains page.project-tag or post.title contains page.title %}
+            {% if post.tags contains page.project-tag or post.title contains page.title or page.project-tag and post.project-tag == page.project-tag %}
             {% include log-row.html post=post %}
             {% endif %}
             {% endfor %}

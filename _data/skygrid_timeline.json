@@ -31,7 +31,7 @@
   "tracks": [
     {
       "id": "rover",
-      "name": "Ground robot · ggGridRunner",
+      "name": "Ground robot · GridRunner",
       "color": "track-1"
     },
     {
@@ -41,7 +41,7 @@
     },
     {
       "id": "aerial",
-      "name": "Flight · toward ggSwarm",
+      "name": "Flight · toward SkyFlies",
       "color": "track-3"
     }
   ],

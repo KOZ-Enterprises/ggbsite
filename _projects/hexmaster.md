@@ -6,7 +6,7 @@ description: "A powerful Discord bot and an intelligent logistics coordinator fo
 objective: "Enable seamless stockpile management and intelligent supply chain coordination for large-scale logistics operations."
 status: "dormant"
 status_detail: "Paused · Guild testing and verification"
-order: 2
+order: 7
 project-tag: "hexmaster"
 tools: 
   - name: "Python"

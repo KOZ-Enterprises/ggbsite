@@ -12,7 +12,7 @@ resources:
   - name: "MagicMirror² Framework"
     link: "https://magicmirror.builders/"
     icon: "fas fa-link"
-order: 1
+order: 6
 project-tag: "smart-mirror"
 tools:
   - name: "Raspberry Pi"

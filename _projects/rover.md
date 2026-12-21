@@ -1,7 +1,7 @@
 ---
 layout: project
 skygrid_member: true
-title: "ggGridRunner"
+title: "GridRunner"
 image: "/assets/imgs/project/rover-sil.png"
 image_caption: "Rover Prototype"
 description: "A 4-wheel-steering ground rover: where I learn embedded hardware and firmware before anything flies."
@@ -13,10 +13,10 @@ resources:
   - name: "GitHub Project Page"
     link: "https://github.com/users/garykuepper/projects/2/"
     icon: "fas fa-code"
-  - name: "ggGridRunner Repository"
+  - name: "GridRunner Repository"
     link: "https://github.com/garykuepper/ggGridRunner"
     icon: "fa-brands fa-github"
-order: 9
+order: 2
 project-tag: "rover"
 tools:
   - name: "STM32 (Blue Pill)"
@@ -106,10 +106,10 @@ control and a failsafe radio link safely on the ground.
 - Software: C++ firmware for motor control and
   wireless command parsing
 
-## Connection to GG Swarm
+## Connection to SkyFlies
 
 This rover is the first hardware project on my autonomy path. After safe
 remote driving, I’ll move to ROS 2 and simulation, then one Crazyflie, then
 rover mapping and coordinated flight. I plan to apply navigation and
 consensus algorithms developed in simulation to physical ground-based
-platforms. ggSkybit, my hobby drone, remains an optional branch.
+platforms. SkyBit, my hobby drone, remains an optional branch.
