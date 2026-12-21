@@ -91,11 +91,15 @@ or typography changes and `$gg-branding` for marks and favicons.
 
 ## Deploy
 
-Merging to the `publish` branch runs `.github/workflows/deploy.yml`: Cloud
-Build builds and pushes the image, then Actions deploys to Cloud Run
-(us-central1) behind the load balancer for garygigabytes.com. Lint checks gate
-the merge. Read `DEPLOYMENT.md` before changing the pipeline and
-`CLOUD_RUN_SETUP.md` before changing infrastructure.
+Pushing or merging to `main` runs `.github/workflows/deploy.yml`. Its `verify`
+job calls `.github/workflows/lint.yml` on the exact same commit SHA (including
+blocking HTMLProofer, dead CSS, geometry, RuboCop, YAML, Markdown, Actions and
+Dockerfile checks) before `build-and-deploy` runs. Protect both workflow files
+against direct edits to prevent bypassing this gate. Cloud Build tags the image with `${{ github.sha }}`
+and Actions deploys the resolved immutable `sha256` digest to Cloud Run
+(`us-central1`) behind the load balancer for `garygigabytes.com`. Pull
+requests run `.github/workflows/lint.yml`. Read `DEPLOYMENT.md` before changing
+the pipeline and `CLOUD_RUN_SETUP.md` before changing infrastructure.
 
 ## Code standards
 

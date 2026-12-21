@@ -14,7 +14,7 @@ I like my systems like I like my aircraft: modular, robust, and predictable. To 
 
 - **Frontend Foundation (Jekyll 4.3):** I use Jekyll because it forces a structural discipline. Every post and project is handled with Liquid templates and clean Markdown, ensuring the technical logs stay readable.
 - **Visual Logic (Vanilla CSS):** No bloated frameworks here. I've handwritten the CSS to keep the "vibe" precise—a clean, dark-mode-first aesthetic that feels like a modern cockpit.
-- **Engine Room (Docker & Cloud Run):** The entire site is containerized. GitHub Actions build and push images on every `publish` branch, which deploy directly to Google Cloud Run. A Global Load Balancer handles SSL termination and static IP management. Cloudflare sits in front for DNS and additional caching.
+- **Engine Room (Docker & Cloud Run):** The entire site is containerized. GitHub Actions build and deploy images on pushes to `main` after checks pass. A Global Load Balancer handles SSL termination and static IP management. Cloudflare sits in front for DNS and additional caching.
 
 ## Where the Work Happens
 
