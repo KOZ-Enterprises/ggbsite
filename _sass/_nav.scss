@@ -4,14 +4,14 @@
 // toggle. That breakpoint is spec-mandated and is the reason the wide tier at
 // 1024px exists: a mobile navbar must never sit above a desktop body.
 //
-// Contains: nav, .nav-shell, .nav-brand, .nav-mark, .nav-wordmark, .nav-name,
+// Contains: #nav, .nav-shell, .nav-brand, .nav-mark, .nav-wordmark, .nav-name,
 //           .nav-caption, .nav-caption-rest, .nav-menu, .nav-item, .nav-icon,
 //           .nav-icon-bar
 // =============================================================================
 
 @use "tokens" as *;
 
-nav {
+#nav {
     position: sticky;
     top: 0;
     z-index: 1000;

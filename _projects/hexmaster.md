@@ -1,9 +1,8 @@
 ---
 layout: project
 title: "HexMaster"
-image: "/assets/imgs/project/hexmaster-logo.png"
-description: "A powerful Discord bot and an intelligent logistics coordinator for Foxhole groups."
-objective: "Enable seamless stockpile management and intelligent supply chain coordination for large-scale logistics operations."
+card_image: "/assets/imgs/project/hexmaster-logo.png"
+description: "A Discord bot that turns Foxhole stockpile screenshots into inventory records players can search and compare."
 status: "dormant"
 status_detail: "Paused · Guild testing and verification"
 order: 7
@@ -23,15 +22,41 @@ resources:
 reflection: "HexMaster bridges the gap between raw game data and strategic logistics, turning chaotic stockpiles into a searchable, actionable intelligence network."
 ---
 
+<div class="stockpile-example">
+  <figure>
+    <img src="{{ '/assets/imgs/project/hexmaster-manacle-stockpile.png' | relative_url }}" width="600" height="124"
+         alt="Cropped Foxhole seaport stockpile panel. The first two counts are 61 and 7, and the next row starts with 120." />
+    <figcaption><strong>The Manacle seaport.</strong> This crop shows the in-game stockpile panel from the public screenshot sample.</figcaption>
+  </figure>
+  <table>
+    <caption>Three rows from the recorded export</caption>
+    <thead>
+      <tr><th scope="col">Item</th><th scope="col">Crates</th><th scope="col">Units</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Soldier Supplies</th><td>61</td><td>610</td></tr>
+      <tr><th scope="row">Maintenance Supplies</th><td>7</td><td>700</td></tr>
+      <tr><th scope="row">Basic Materials</th><td>120</td><td>12,000</td></tr>
+    </tbody>
+  </table>
+</div>
+
+The crate count is what the player sees in the screenshot. The unit total accounts
+for how many items go in each crate. Here, 120 crates of Basic Materials become
+12,000 units. [See the full sample export](https://github.com/garykuepper/HexMaster/blob/993656f3b4ae736037a19e892d72240e292da856/data/samples/Foxhole%20Logi%20Tool%20-%20TheManacle.tsv).
+
 ## Project Overview
 
-HexMaster is a powerful Discord bot designed for **Foxhole** logistics groups. It enables seamless stockpile management, cross-map item discovery, and intelligent supply chain comparison using OCR and real-time game data.
+Players upload a screenshot with `/report`. HexMaster sends it to the
+[Foxhole Stockpiles OCR service](https://github.com/xurxogr/foxhole-stockpiles),
+looks up the detected item codes in its catalog, and shows the player a draft
+to review before saving.
 
-The bot follows a **snapshot-based storage** model, preserving full historical data of every stockpile update without ever overwriting.
+Each approved report creates a new inventory snapshot. The bot uses those
+records to find nearby stockpiles and compare what one town has with what
+another needs.
 
 ### Roadmap & Development Phases
-
-The project progresses through the following logistics and bot engineering milestones:
 
 <!-- markdownlint-disable MD033 MD046 -->
 <div class="roadmap-summary">

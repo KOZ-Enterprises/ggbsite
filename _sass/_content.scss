@@ -189,6 +189,38 @@
     background: rgba($c-accent, 0.03);
 }
 
+.page-body .stockpile-example {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: $space-3;
+
+    figure,
+    table {
+        margin: 0;
+    }
+
+    caption {
+        padding-bottom: $space-1;
+        color: $c-ink;
+        text-align: left;
+    }
+
+    table { display: table; width: 100%; }
+
+    tbody th {
+        font: inherit;
+        letter-spacing: normal;
+        text-transform: none;
+    }
+
+    td { text-align: right; }
+
+    @include respond-to(mobile) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 .page-body pre,
 .page-body code {
     font-family: $font-mono;
