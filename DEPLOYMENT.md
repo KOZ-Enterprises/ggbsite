@@ -20,7 +20,7 @@ Cloud Run Services (us-central1)
 
 - **ggbsite**: Deployed and active at `https://garygigabytes.com`
   - Cloud Run Service: `ggbsite` (us-central1)
-  - Image: `gcr.io/<PROJECT_ID>/ggbsite:latest`
+  - Image: `gcr.io/gary-gigabytes/ggbsite@sha256:<digest>` (built and tagged as `:<commit-sha>`, deployed by immutable digest)
   - Ports: 80
   
 - **culinaryotter**: Not yet active (requires MySQL database setup)
@@ -66,15 +66,25 @@ gcloud run deploy ggbsite \
   --platform managed
 ```
 
-### CI/CD Deploy (GitHub Actions - Future)
+### CI/CD Deploy (GitHub Actions)
 
-Planned: GitHub Actions workflow will automatically:
+`.github/workflows/deploy.yml` runs on push to `main`:
 
-1. Build on push to `publish` branch
-2. Push to GHCR (GitHub Container Registry)
-3. Deploy to Cloud Run
+1. `verify` invokes `.github/workflows/lint.yml` via `workflow_call` on the exact same `github.sha` (RuboCop, Jekyll production build, dead CSS, geometry, blocking HTMLProofer, yamllint, markdownlint-cli2, actionlint, hadolint).
+2. `build-and-deploy` requires `verify` (`needs: verify`), authenticates via Workload Identity Federation (`id-token: write` is scoped only to this job), submits Cloud Build tagged with `gcr.io/gary-gigabytes/ggbsite:<commit-sha>`, resolves the resulting immutable `sha256` digest, and deploys that exact digest to Cloud Run.
+3. `concurrency: deploy-production` with `cancel-in-progress: false` serializes production deploys so concurrent pushes do not race on Cloud Run.
 
-See `.github/workflows/deploy.yml` for setup details.
+Pull requests continue to run `.github/workflows/lint.yml` on `pull_request`. Standalone pushes to `main` also trigger `lint.yml` directly.
+
+### Cutover, Security, and Bootstrap Constraints
+
+- **Same-SHA gate vs. branch protection:** Calling `lint.yml` inside `deploy.yml` blocks a failing commit from deploying even on a direct push or admin bypass of PR checks, with no dependency on prior `workflow_run` results. However, the workflow file on `main` governs its own run: preventing an admin or direct push from editing `.github/workflows/deploy.yml` itself still requires GitHub branch protection or rulesets.
+- **Bootstrap:** The first push or merge of this cutover to `main` runs the workflow version in that commit. Verify in GitHub Actions that `verify` succeeded before `build-and-deploy` ran, and record the prior ready Cloud Run revision and immutable image digest before cutover for rollback.
+- **External triggers and WIF:** Confirm no external GCP Cloud Build triggers still watch `publish`. Restrict the deployment identity to `refs/heads/main` and verify that it denies `publish`, whose existing workflow can otherwise still deploy.
+- **Residual mutable images:** Production deployment no longer tags or deploys `:latest`. The third-party Docker lint images in `.github/workflows/lint.yml` (`cytopia/yamllint:latest`, `rhysd/actionlint:latest`, `hadolint/hadolint:latest`) still use `:latest` tags.
+- **Rollback:** Roll back traffic to the previously recorded ready Cloud Run revision or redeploy its verified immutable image digest rather than relying on `:latest`.
+
+See `.github/workflows/deploy.yml` and `.github/workflows/lint.yml` for the exact configuration.
 
 ## SSL Certificate Status
 

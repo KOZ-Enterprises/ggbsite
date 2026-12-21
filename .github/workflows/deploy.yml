@@ -3,7 +3,11 @@ name: Build, Push, and Deploy
 on:
   push:
     branches:
-      - publish
+      - main
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -12,8 +16,17 @@ env:
   GCR_IMAGE: gcr.io/gary-gigabytes/ggbsite
 
 jobs:
+  # Run the full lint/build/link gate on this exact commit inside the deploy run,
+  # so direct pushes or admin bypasses cannot deploy a failing SHA.
+  verify:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/lint.yml
+
   build-and-deploy:
+    needs: verify
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
       id-token: write
@@ -35,32 +48,52 @@ jobs:
           project_id: ${{ env.GCP_PROJECT_ID }}
 
       - name: Build and push image to GCR via Cloud Build
+        id: build
+        env:
+          IMAGE_TAG: ${{ env.GCR_IMAGE }}:${{ github.sha }}
         run: |
           BUILD_ID=$(gcloud builds submit . \
-            --tag ${{ env.GCR_IMAGE }}:latest \
-            --project ${{ env.GCP_PROJECT_ID }} \
+            --tag "$IMAGE_TAG" \
+            --project "${{ env.GCP_PROJECT_ID }}" \
             --async --format='value(id)')
+          test -n "$BUILD_ID"
           echo "Build submitted: $BUILD_ID"
           echo "Waiting for build to complete..."
           while true; do
-            STATUS=$(gcloud builds describe "$BUILD_ID" --project ${{ env.GCP_PROJECT_ID }} --format='value(status)')
+            STATUS=$(gcloud builds describe "$BUILD_ID" \
+              --project "${{ env.GCP_PROJECT_ID }}" \
+              --format='value(status)')
             echo "Build status: $STATUS"
             if [ "$STATUS" = "SUCCESS" ]; then
               echo "Build succeeded!"
               break
-            elif [ "$STATUS" = "FAILURE" ] || [ "$STATUS" = "CANCELLED" ] || [ "$STATUS" = "TIMEOUT" ]; then
+            elif [ "$STATUS" = "FAILURE" ] || [ "$STATUS" = "CANCELLED" ] \
+              || [ "$STATUS" = "TIMEOUT" ] || [ "$STATUS" = "INTERNAL_ERROR" ] \
+              || [ "$STATUS" = "EXPIRED" ]; then
               echo "Build failed with status: $STATUS"
               exit 1
             fi
             sleep 10
           done
+          IMAGE_DIGEST=$(gcloud builds describe "$BUILD_ID" \
+            --project "${{ env.GCP_PROJECT_ID }}" \
+            --format='value(results.images[0].digest)')
+          if ! [[ "$IMAGE_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]; then
+            echo "Unexpected or missing image digest: '$IMAGE_DIGEST'"
+            exit 1
+          fi
+          IMAGE_REF="${{ env.GCR_IMAGE }}@${IMAGE_DIGEST}"
+          echo "Immutable image ref: $IMAGE_REF"
+          echo "image_ref=$IMAGE_REF" >> "$GITHUB_OUTPUT"
 
       - name: Deploy ggbsite to Cloud Run
+        env:
+          IMAGE_REF: ${{ steps.build.outputs.image_ref }}
         run: |
           gcloud run deploy ggbsite \
-            --image ${{ env.GCR_IMAGE }}:latest \
+            --image "$IMAGE_REF" \
             --platform managed \
-            --region ${{ env.GCP_REGION }} \
+            --region "${{ env.GCP_REGION }}" \
             --allow-unauthenticated \
             --port 80 \
-            --project ${{ env.GCP_PROJECT_ID }}
+            --project "${{ env.GCP_PROJECT_ID }}"

@@ -4,10 +4,14 @@ on:
   pull_request:
   push:
     branches:
-      - publish
+      - main
+  workflow_call:
 
 env:
   BUNDLE_WITHOUT: ""
+
+permissions:
+  contents: read
 
 jobs:
   lint:
@@ -52,7 +56,6 @@ jobs:
           fi
 
       - name: HTMLProofer (internal links)
-        continue-on-error: true
         run: >
           bundle exec htmlproofer ./_site
           --disable-external
