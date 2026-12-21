@@ -1,6 +1,6 @@
 ---
 layout: project
-title: "ggBleed"
+title: "c0ldbleed (Bleed Air)"
 image: "/assets/imgs/project/ggbleed-logo.png"
 description: "A 1-D multi-physics simulation of a turbofan engine's bleed air system, from bleed ports through pressure regulation to the precooler."
 objective: "Model bleed air pressure regulation and precooler heat transfer across a full flight mission, using only public sources, and validate the results against published cases."
@@ -8,6 +8,7 @@ status: "semi-active"
 status_detail: "Occasional work · validation"
 order: 4
 project-tag: "ggbleed"
+list_on_projects: false
 tools:
   - name: "Python"
   - name: "OpenModelica"
@@ -22,10 +23,10 @@ show. So this is built only from public data: published papers, theses and gover
 reports, with every value cited. The models run in OpenModelica, which is open source, so
 nothing here depends on a paid tool.
 
-**ggBleed** models how an airliner's engines supply bleed air to the aircraft: hot,
+The bleed subsystem of [c0ldbleed](/projects/c0ldbleed/) models how an airliner's engines supply bleed air to the aircraft: hot,
 high-pressure air taken from the engine compressor, regulated, and cooled before it goes
 to air conditioning, anti-ice and pressurization. It feeds directly into
-[ggPack](/projects/ggpack/), the air conditioning pack model.
+[the air conditioning pack model](/projects/ggpack/) in the same `c0ldbleed` suite.
 
 ### Roadmap & Development Phases
 

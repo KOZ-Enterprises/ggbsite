@@ -22,7 +22,7 @@ permalink: /projects/
 <section class="card-grid">
     {% assign sorted_projects = site.projects | sort: "order" %}
     {% for project in sorted_projects %}
-    {% unless project.project_hub %}
+    {% unless project.project_hub or project.list_on_projects == false %}
     {% include project-card.html project=project %}
     {% endunless %}
     {% endfor %}

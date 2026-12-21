@@ -1,0 +1,20 @@
+---
+layout: project
+title: "c0ldbleed"
+date: 2026-12-20
+image: "/assets/imgs/project/ggbleed-mission.png"
+description: "Part of GridAir. I’m modeling how an airliner takes hot air from the engines and cools it for the cabin, using public sources."
+status: "semi-active"
+order: 4
+project-tag: "c0ldbleed"
+tools:
+  - name: "Python"
+  - name: "OpenModelica"
+---
+
+The bleed air model follows hot, compressed air from the engine through a pressure
+regulator and a precooler. I feed that outlet into the air conditioning pack model,
+which cools the air further and removes moisture before it goes to the cabin.
+
+- [Bleed air and precooler](/projects/ggbleed/)
+- [Air conditioning pack](/projects/ggpack/)
