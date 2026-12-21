@@ -1,7 +1,7 @@
 {% assign project = include.project %}
 {% assign card_image = project.card_image | default: project.image %}
 <a class="card" href="{{ project.url }}">
-    <span class="card-media">
+    <span class="card-media{% if project.card_image_blend == 'screen' %} card-media-screen{% endif %}">
         {% if card_image %}
         <img src="{{ card_image | relative_url }}" alt="{{ project.title }}" />
         {% else %}

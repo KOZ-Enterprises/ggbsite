@@ -3,6 +3,7 @@ layout: project
 skygrid_member: true
 title: "SkyBit"
 card_image: "/assets/imgs/project/drone2.png"
+card_image_blend: screen
 description: "A custom quadcopter concept for learning how flight control works."
 status: "dormant"
 status_detail: "Parked · optional flight-control branch"

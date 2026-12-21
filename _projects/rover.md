@@ -3,6 +3,7 @@ layout: project
 skygrid_member: true
 title: "GridRunner"
 card_image: "/assets/imgs/project/rover-sil.png"
+card_image_blend: screen
 description: "A 4-wheel-steering ground rover: where I learn embedded hardware and firmware before anything flies."
 status: "active"
 status_detail: "Primary project · Milestone 1: Motors spin"
