@@ -1,6 +1,6 @@
 ---
 layout: project
-title: "ggPack"
+title: "c0ldbleed (Air Conditioning Pack)"
 image: "/assets/imgs/project/ggpack-logo.png"
 description: "A 1-D multi-physics simulation of an airliner air conditioning pack built around a 3-wheel bootstrap air cycle machine."
 objective: "Model air cycle machine dynamics, water separation and pack control, using only public sources, and validate the results against published cases."
@@ -8,6 +8,7 @@ status: "semi-active"
 status_detail: "Occasional work · validation"
 order: 5
 project-tag: "ggpack"
+list_on_projects: false
 tools:
   - name: "Python"
   - name: "OpenModelica"
@@ -17,15 +18,15 @@ tools:
 
 ## Project Overview
 
-Same reason as [ggBleed](/projects/ggbleed/): aircraft ECS design is the work I know best,
+Same reason as the [bleed air subsystem](/projects/ggbleed/): aircraft ECS design is the work I know best,
 and I wanted something I could actually show. Everything here comes from public data
 (published papers and government reports, every value cited), and the models run in
 OpenModelica, which is open source, so nothing here depends on a paid tool.
 
-**ggPack** models an airliner air conditioning pack: the system that turns hot bleed air
+The pack subsystem of [c0ldbleed](/projects/c0ldbleed/) models an airliner air conditioning pack: the system that turns hot bleed air
 into cool, dry air for the cabin. The heart of it is a three-wheel bootstrap air cycle
 machine, with a compressor, turbine and ram fan on one shaft. Its inlet conditions come
-from [ggBleed](/projects/ggbleed/).
+from the [bleed air model](/projects/ggbleed/) in the same `c0ldbleed` suite.
 
 ### Roadmap & Development Phases
 
@@ -47,7 +48,7 @@ The model progresses through the following milestones:
 <span class="status-tag" data-status="complete"><span class="status-dot"></span>Complete</span>
 </div>
 <h4 class="phase-title">Core Models</h4>
-<p class="phase-details">Python and OpenModelica pack models, coupled to ggBleed.</p>
+<p class="phase-details">Python and OpenModelica pack models, coupled to the bleed air subsystem.</p>
 </div>
 
 <div class="roadmap-phase is-complete">
@@ -91,21 +92,21 @@ The model progresses through the following milestones:
 - **Pack control:** flow control valve holding the pack-flow setpoint,[^p18] temperature
   control valve bypass, and ram air doors. Ground ambient inputs follow a published
   fault-simulation study.[^p1]
-- **ggBleed coupling:** runs directly on transient bleed outputs from ggBleed, with the
+- **Bleed coupling:** runs directly on transient bleed outputs from `c0ldbleed.bleed`, with the
   same published regulation setpoint and precooler band.[^b3]
 
 ## Technical Approach
 
-As with ggBleed, the pack is built twice: a causal Python model and an acausal
+As with the bleed air model, the pack is built twice: a causal Python model and an acausal
 OpenModelica model. The OpenModelica cruise experiment runs at a published cruise
 case.[^p9] It has no controller and models dry air, so it is a structural check, not a
 validation.
 
 ## Validation
 
-A built-in `validate` command compares the model with three published cases: a ground
-reference case,[^p5] a second ground point,[^p18] and two cruise cases.[^p9] Tolerances are
-the published mean deviations of an independent model of the same system.[^p19]
+A built-in `validate` command compares the model with a ground reference case,[^p5]
+a second ground point,[^p18] and two cruise conditions.[^p9] Tolerances are the
+published mean deviations of an independent model of the same system.[^p19]
 
 Current state, stated plainly: **the pack is not yet calibrated.** Of 19 accuracy checks,
 4 are within tolerance (including shaft speed in both ground cases), the cruise
@@ -115,7 +116,7 @@ leak, are pinned as expected-failure tests so they stay visible.
 
 ## Results
 
-![Model deviation from the published ground cases, in multiples of the published tolerance, for each pack station](/assets/imgs/project/ggpack-validation.png)
+![Model deviation from the published ground cases, in multiples of the published tolerance, for each pack station](/assets/imgs/project/ggpack-validation.png?v=20261220)
 
 Each point is one published measurement, plotted as the model's deviation in multiples
 of the published tolerance.[^p19] Most stations run cold, some by more than ten

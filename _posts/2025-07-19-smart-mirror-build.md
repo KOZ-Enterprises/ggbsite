@@ -5,8 +5,8 @@ tags: [ "smart-mirror","hobby-projects" ]
 ---
 
 <div class="image-container">
-<a href="/assets/imgs/smartmirror/magicmirror_final_cropped.jpg" target="_blank">
-    <img src="/assets/imgs/smartmirror/magicmirror_final_cropped.jpg" alt="Smart Mirror" class="project-image" style="width: 600px">
+<a href="/assets/imgs/smartmirror/magicmirror_final_cropped.jpg?v=20261220" target="_blank">
+    <img src="/assets/imgs/smartmirror/magicmirror_final_cropped.jpg?v=20261220" alt="Smart Mirror" class="project-image" style="width: 600px">
 </a>
 </div>
 
@@ -53,8 +53,8 @@ which provides a customizable interface for displaying information like time, we
 
 <div class="image-grid">
     <div class="image-container">
-        <a href="/assets/imgs/smartmirror/mm-final-overview.jpg">
-            <img src="/assets/imgs/smartmirror/mm-final-overview.jpg" alt="Smart Mirror Overview" class="project-image" >
+        <a href="/assets/imgs/smartmirror/mm-final-overview.jpg?v=20261220">
+            <img src="/assets/imgs/smartmirror/mm-final-overview.jpg?v=20261220" alt="Smart Mirror Overview" class="project-image" >
         </a>
         <p class="caption">The insides</p>
 </div>
@@ -64,8 +64,8 @@ which provides a customizable interface for displaying information like time, we
        </a> <p class="caption">Soo... was hoping to use these right angle usb connectors to keep all the cables inside but that didn't go as planned. </p>
 </div>
     <div class="image-container">
-      <a href="/assets/imgs/smartmirror/mm-final-micro-hdmi-final2.jpg">  
-        <img src="/assets/imgs/smartmirror/mm-final-micro-hdmi-final2.jpg" alt="Micro HDMI cable orientation issue on Raspberry Pi 4" class="project-image">
+      <a href="/assets/imgs/smartmirror/mm-final-micro-hdmi-final2.jpg?v=20261220">
+        <img src="/assets/imgs/smartmirror/mm-final-micro-hdmi-final2.jpg?v=20261220" alt="Micro HDMI cable orientation issue on Raspberry Pi 4" class="project-image">
        </a> <p class="caption">Did not realize the micro hdmi was in the opposite orientation as on the RPI4... whoops. </p>
 </div>
     <div class="image-container">

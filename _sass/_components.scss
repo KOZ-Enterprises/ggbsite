@@ -425,6 +425,20 @@
     display: block;
 }
 
+// Frame opaque previews with the grid and keep the full image visible.
+.card-media-inset img {
+    box-sizing: border-box;
+    padding: $space-2;
+    object-fit: contain;
+}
+
+// Let the blueprint backplate show through artwork with a black background.
+.card-media-screen {
+    isolation: isolate;
+
+    img { mix-blend-mode: screen; }
+}
+
 .card-noimg {
     position: absolute;
     inset: 0;

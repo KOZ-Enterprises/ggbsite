@@ -10,17 +10,18 @@ Project detail page.
 - Tech stack, resources, and origin in the sidebar
 {%- endcomment -%}
 
-{%- comment -%}
-Related-post matching is deliberately the same OR that the previous layout
-used — tag match OR title match. Narrowing it to tags alone silently drops
-entries for projects whose posts were only ever matched by title.
-{%- endcomment -%}
-{%- assign log_count = 0 -%}
-{%- for p in site.posts -%}
-{%- if p.tags contains page.project-tag or p.title contains page.title -%}
-{%- assign log_count = log_count | plus: 1 -%}
-{%- endif -%}
+{%- comment -%}Give an explicit project ID precedence over topic tags and titles.{%- endcomment -%}
+{%- assign project_posts = "" | split: "" -%}
+{%- for post in site.posts -%}
+    {%- assign post_project = post.project-tag | default: "" -%}
+    {%- if post_project != "" and post_project != page.project-tag -%}
+        {%- continue -%}
+    {%- endif -%}
+    {%- if post_project != "" or post.tags contains page.project-tag or post.title contains page.title -%}
+        {%- assign project_posts = project_posts | push: post -%}
+    {%- endif -%}
 {%- endfor -%}
+{%- assign log_count = project_posts.size -%}
 
 <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href="/projects/">Projects</a>
@@ -41,7 +42,7 @@ entries for projects whose posts were only ever matched by title.
         </span>
     </div>
     {% if page.skygrid_member %}
-    <p class="project-family"><a href="{{ '/projects/ggskygrid/' | relative_url }}">Part of ggSkyGrid · See the connected roadmap →</a></p>
+    <p class="project-family"><a href="{{ '/projects/ggskygrid/' | relative_url }}">Part of SkyGrid · View roadmap</a></p>
     {% endif %}
     <h1 class="page-title">{{ page.title }}</h1>
     {% if page.description %}
@@ -50,7 +51,7 @@ entries for projects whose posts were only ever matched by title.
 </header>
 
 <div class="detail-grid">
-    <main class="detail-main">
+    <div class="detail-main">
         {% if page.image %}
         <div class="detail-hero">
             <img src="{{ page.image | relative_url }}" alt="{{ page.title }}" />
@@ -78,16 +79,14 @@ entries for projects whose posts were only ever matched by title.
 
         {% if log_count > 0 %}
         <ul class="log-list">
-            {% for post in site.posts %}
-            {% if post.tags contains page.project-tag or post.title contains page.title %}
+            {% for post in project_posts %}
             {% include log-row.html post=post %}
-            {% endif %}
             {% endfor %}
         </ul>
         {% else %}
         <p class="empty-note">No log entries found for this project.</p>
         {% endif %}
-    </main>
+    </div>
 
     <aside class="detail-side">
         {% assign tech_list = page.tech_stack | default: page.tools %}

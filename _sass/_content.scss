@@ -70,11 +70,63 @@
     margin: $space-3 0 $space-2;
 }
 
-.page-body img {
+.page-body img,
+.page-body video {
     max-width: 100%;
     height: auto;
     border: 1px solid $c-border;
     border-radius: $radius-surface;
+}
+
+.page-body figure {
+    margin: $space-3 0;
+
+    &:first-child { margin-top: 0; }
+
+    img,
+    video {
+        display: block;
+        box-sizing: border-box;
+    }
+
+    figcaption {
+        margin-top: $space-1;
+        font-size: $text-excerpt;
+        color: $c-body-dim;
+    }
+}
+
+.page-body .architecture-flow {
+    display: grid;
+    gap: $space-2;
+    max-width: 60ch;
+    margin: $space-3 0;
+    padding-left: $space-3;
+
+    li {
+        position: relative;
+        margin: 0;
+        padding: $space-1 $space-2;
+        border: 1px solid $c-border;
+        border-radius: $radius-surface;
+        background: $c-surface;
+
+        &::marker { color: $c-accent; }
+
+        & + li::before {
+            content: "";
+            position: absolute;
+            bottom: 100%;
+            left: $space-3;
+            height: $space-2;
+            border-left: 1px solid $c-border;
+        }
+    }
+
+    strong {
+        display: block;
+        color: $c-ink;
+    }
 }
 
 // ---- Embedded content guards -----------------------------------------------
@@ -137,6 +189,38 @@
     background: rgba($c-accent, 0.03);
 }
 
+.page-body .stockpile-example {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: $space-3;
+
+    figure,
+    table {
+        margin: 0;
+    }
+
+    caption {
+        padding-bottom: $space-1;
+        color: $c-ink;
+        text-align: left;
+    }
+
+    table { display: table; width: 100%; }
+
+    tbody th {
+        font: inherit;
+        letter-spacing: normal;
+        text-transform: none;
+    }
+
+    td { text-align: right; }
+
+    @include respond-to(mobile) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 .page-body pre,
 .page-body code {
     font-family: $font-mono;
@@ -173,6 +257,7 @@
 .page-body .footnotes {
     font-size: $text-excerpt;
     line-height: 1.65;
+    overflow-wrap: anywhere;
 
     li {
         margin-bottom: $space-1;

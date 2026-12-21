@@ -24,10 +24,11 @@ permalink: /csumb/
     <span class="rule-line"></span>
 </div>
 
+{% assign capstone_image = capstone.image | default: capstone.card_image %}
 <section class="capstone-card">
-    {% if capstone.image %}
+    {% if capstone_image %}
     <div class="capstone-media">
-        <img src="{{ capstone.image | relative_url }}" alt="{{ capstone.title }}" />
+        <img src="{{ capstone_image | relative_url }}" alt="{{ capstone.title }}" />
     </div>
     {% endif %}
     <div class="capstone-body">

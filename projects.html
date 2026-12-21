@@ -5,24 +5,17 @@ permalink: /projects/
 ---
 
 <section class="page-head">
-    <p class="page-kicker">Hobby Projects</p>
     <h1 class="page-title">Things I'm building</h1>
-    <p class="page-lead">
-        Over the years, I've worked on a variety of personal and academic projects — but I haven't always done the best
-        job documenting them. That changes here. This site is my attempt to track, showcase, and share the things I'm
-        building and learning.
-    </p>
-</section>
-
-<section class="skygrid-feature" aria-labelledby="skygrid-feature-title">
-    <div><p class="page-kicker">Connected projects</p><h2 id="skygrid-feature-title">ggSkyGrid</h2><p>From a ground rover to coordinated flight. Follow the learning path connecting the builds, simulations and swarm research.</p></div>
-    <a class="btn-ghost" href="{{ '/projects/ggskygrid/' | relative_url }}">Explore the roadmap →</a>
+    <p class="page-lead">Robotics, simulation, and software projects from my bench and research log.</p>
+    <div class="intro-actions">
+        <a class="btn-ghost" href="{{ '/projects/ggskygrid/' | relative_url }}">SkyGrid roadmap</a>
+    </div>
 </section>
 
 <section class="card-grid">
     {% assign sorted_projects = site.projects | sort: "order" %}
     {% for project in sorted_projects %}
-    {% unless project.project_hub %}
+    {% unless project.project_hub or project.list_on_projects == false %}
     {% include project-card.html project=project %}
     {% endunless %}
     {% endfor %}

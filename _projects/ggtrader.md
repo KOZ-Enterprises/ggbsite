@@ -1,134 +1,72 @@
 ---
 layout: project
-title: "ggTrader"
-image: "/assets/imgs/project/ggtrader-logo.png"
-description: "An algorithmic trading bot and a research framework for professional strategy development."
-objective: "Create a reproducible and scalable trading research and execution framework for professional traders."
+title: "Rectifier"
+card_image: "/assets/imgs/project/rectifier.svg?v=20261220"
+description: "Using free data, can I build a strategy that beats buying and holding SPY after trading costs and taxes?"
 status: "active"
-status_detail: "Phase 4 · Analytics & Optimization"
-order: 3
-project-tag: "ggtrader"
-tools: 
+status_detail: "Research in progress · Paper trading paused"
+order: 1
+project-tag: "rectifier"
+tags: [rectifier, algorithmic-trading, backtesting, research]
+tools:
   - name: "Python"
-  - name: "Pandas/NumPy"
-  - name: "Kraken API"
-  - name: "Jupyter"
-  - name: "SQLAlchemy"
   - name: "VectorBT"
-resources:
-  - name: "ggTrader Repository"
-    link: "https://github.com/garykuepper/ggTrader"
-    icon: "fa-brands fa-github"
-
-reflection: "ggTrader turns individual trading scripts into a professional research lab, ensuring every trade is backed by rigorous statistical validation."
+  - name: "TimescaleDB"
+  - name: "Rust"
 ---
 
-## Project Overview
+<figure>
+  <img src="{{ '/assets/imgs/project/rectifier-data-coverage.png' | relative_url }}" width="1200" height="660"
+       alt="Horizontal bars compare the original stock sample, the stocks found in both months, and the stocks with all four measures." />
+  <figcaption>
+    <strong>What a 99.8% match rate missed.</strong> In the June 30, 2023 sample, I found 3,326 of
+    3,333 stocks in both May and June. Just 1,771 (53.1% of the original sample) had all four measures.
+    <a href="{{ '/assets/imgs/project/rectifier-data-coverage.png' | relative_url }}">Open the full-size chart</a>.
+    <a href="{% post_url 2026-12-20-what-a-99-8-percent-match-rate-missed %}">Read the data coverage write-up</a>.
+  </figcaption>
+</figure>
 
-**ggTrader** is a professional algorithmic trading framework designed
-for high-performance research and execution. It moves away from
-monolithic scripts toward a modular, scalable architecture that
-supports complex strategy validation and multi-exchange connectivity.
+## Why I built it
 
-### Roadmap & Development Phases
+I started ggTrader to automate trading. A bot can follow a bad rule just
+as reliably as a good one. I’m still working on the rule.
 
-The framework progresses through the following research and execution milestones:
+I’m looking for a rule that still works on data I haven’t used to develop it.
 
-<!-- markdownlint-disable MD033 MD046 -->
-<div class="roadmap-summary">
-<span class="roadmap-summary-item"><strong>Phase 4</strong> In Progress</span>
-<span class="roadmap-summary-sep">&middot;</span>
-<span class="roadmap-summary-item">7 Development Milestones</span>
-<span class="roadmap-summary-sep">&middot;</span>
-<span class="roadmap-summary-item">Quant Strategy Track</span>
-</div>
+## How I test an idea
+
+<ol class="architecture-flow" aria-label="Rectifier research workflow">
+  <li><strong>Build the historical sample</strong> A company that went out of business in June still belongs in the January test.</li>
+  <li><strong>Check what I could have known</strong> A January trade can only use figures available in January. I also track which stocks disappear when I require complete records.</li>
+  <li><strong>Compare with SPY</strong> Give the strategy and the S&amp;P 500 fund the same starting cash and dates. Compare what’s left after modeled costs and taxes and how far each portfolio fell along the way.</li>
+  <li><strong>Save a fresh period for the final test</strong> Keep the results used to tune the rule, then check whether it holds up on dates the rule has never seen.</li>
+</ol>
+
+## Research roadmap
 
 <div class="roadmap-track">
 <div class="roadmap-phase is-complete">
 <div class="phase-header">
-<span class="phase-badge">Phase 1</span>
+<span class="phase-badge">First pass</span>
 <span class="status-tag" data-status="complete"><span class="status-dot"></span>Complete</span>
 </div>
-<h4 class="phase-title">Foundation & Core Engine</h4>
-<p class="phase-details">Built the modular trading engine and reproducible simulation logic using VectorBT patterns.</p>
+<h3 class="phase-title">Sort through 67 ideas</h3>
+<p class="phase-details">The two highest priorities were improvements to the way I test strategies. Neither was a trading rule.</p>
 </div>
-
-<div class="roadmap-phase is-complete">
-<div class="phase-header">
-<span class="phase-badge">Phase 2</span>
-<span class="status-tag" data-status="complete"><span class="status-dot"></span>Complete</span>
-</div>
-<h4 class="phase-title">Data Ingestion & Exchange Adapters</h4>
-<p class="phase-details">Kraken REST/WebSocket exchange adapters and high-speed partitioned Parquet data stores.</p>
-</div>
-
-<div class="roadmap-phase is-complete">
-<div class="phase-header">
-<span class="phase-badge">Phase 3</span>
-<span class="status-tag" data-status="complete"><span class="status-dot"></span>Complete</span>
-</div>
-<h4 class="phase-title">Optimization & Walk-Forward Testing</h4>
-<p class="phase-details">Implemented Walk-Forward Optimization (WFO) and multi-dimensional parameter sensitivity analysis.</p>
-</div>
-
 <div class="roadmap-phase is-active">
 <div class="phase-header">
-<span class="phase-badge">Phase 4 &middot; Active Target</span>
-<span class="status-tag" data-status="active"><span class="status-dot"></span>Active</span>
+<span class="phase-badge">Data checks</span>
+<span class="status-tag" data-status="active"><span class="status-dot"></span>In progress</span>
 </div>
-<h4 class="phase-title">Interactive Analytics & Audit Trails</h4>
-<p class="phase-details">Deep Jupyter Notebook visual tooling and ResultsManager timestamped run archives.</p>
+<h3 class="phase-title">Find out which stocks drop out</h3>
+<p class="phase-details">I’m checking which companies I lose when I require complete records. I also need to know when each figure was public.</p>
 </div>
-
 <div class="roadmap-phase">
 <div class="phase-header">
-<span class="phase-badge">Phase 5</span>
+<span class="phase-badge">Next test</span>
 <span class="status-tag" data-status="planned"><span class="status-dot"></span>Planned</span>
 </div>
-<h4 class="phase-title">Execution & Risk Architecture</h4>
-<p class="phase-details">Dynamic position sizing algorithms, drawdown guards, and order-book impact simulations.</p>
-</div>
-
-<div class="roadmap-phase">
-<div class="phase-header">
-<span class="phase-badge">Phase 6</span>
-<span class="status-tag" data-status="planned"><span class="status-dot"></span>Planned</span>
-</div>
-<h4 class="phase-title">Live Paper Validation</h4>
-<p class="phase-details">Real-time shadow execution against live order books with execution slippage tracking.</p>
-</div>
-
-<div class="roadmap-phase is-stretch">
-<div class="phase-header">
-<span class="phase-badge">Phase 7</span>
-<span class="status-tag" data-status="stretch"><span class="status-dot"></span>Stretch</span>
-</div>
-<h4 class="phase-title">Production Cloud Deployment</h4>
-<p class="phase-details">Containerized multi-strategy execution nodes with automated failover and telemetry pings.</p>
+<h3 class="phase-title">Stress-test shortlisted portfolios</h3>
+<p class="phase-details">I doubled the estimated trading costs in the SPY/GLD experiment. Next I’ll repeat that check on the shortlisted portfolios and SPY to see if it changes which portfolio I’d pick.</p>
 </div>
 </div>
-<!-- markdownlint-enable MD033 MD046 -->
-
-## Core Features
-
-- **Modular Architecture**: Clean separation between core engine
-  logic, portfolio management, signal indicators, and exchange
-  adapters (Kraken).
-- **Reproducible Research**: A dedicated `ResultsManager` and
-  timestamped results folders ensure that every backtest and
-  optimization run is tracked and auditable.
-- **Walk-Forward Optimization (WFO)**: Finds stable parameters
-  over sliding time windows to reduce overfitting.
-- **Sensitivity Analysis**: Tests how strategy performance reacts
-  to parameter drift, ensuring robustness in changing markets.
-- **Professional Analytics**: Deep integration with **Jupyter
-  Notebooks** for interactive visualization and performance
-  deep-dives.
-
-## Technical Architecture
-
-- **Core**: Python, NumPy, Pandas
-- **Backtesting**: High-performance simulation logic
-  (integrated with VectorBT patterns)
-- **Data**: Parquet local storage, Kraken API adapters
-- **Optimization**: Custom WFO and sensitivity analysis pipelines

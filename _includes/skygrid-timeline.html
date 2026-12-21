@@ -3,13 +3,14 @@
 <section class="skygrid-section skygrid-chart" aria-labelledby="chart-heading">
     <div class="rule-header"><h2 class="rule-title" id="chart-heading">The roadmap</h2><span class="rule-line"></span></div>
     <p>Five milestones, read top to bottom. Each shows what it covers, the work inside it on a 13-stage scale, and the demonstration that lets me move on. Stages are an order, <strong>not weeks or deadlines</strong>; a stage lasts as long as the build and testing need.</p>
+    <label class="sg-view-control"><input class="sg-view-toggle" type="checkbox"> Show full chart on this screen</label>
     <div class="sg-legend" aria-label="Chart legend">
         {% for track in chart.tracks %}<span class="{{ track.color }}"><i class="sg-swatch" aria-hidden="true"></i>{{ track.name }}</span>{% endfor %}
         <span><i class="sg-diamond" aria-hidden="true"></i>Purchase</span>
         <span><i class="sg-diamond" data-kind="gate" aria-hidden="true"></i>Readiness check or decision</span>
     </div>
-    <p id="chart-scroll-note" class="skygrid-meta">Bars show which stages hold the work. Hover or focus a mark for its completion criteria. On smaller screens, scroll sideways or use the table below.</p>
-    <div class="sg-scroll" tabindex="0" role="region" aria-label="Roadmap by milestone" aria-describedby="chart-scroll-note">
+    <p id="chart-scroll-note" class="skygrid-meta">Bars show which stages hold the work. Hover or focus a mark for its completion criteria. On phones, activities are listed below. Choose “Show full chart” to explore the stage grid; it scrolls sideways.</p>
+    <div class="sg-scroll sg-roadmap" tabindex="0" role="region" aria-label="Roadmap by milestone" aria-describedby="chart-scroll-note">
         <div class="sg-grid" style="--periods: {{ chart.periods }}">
             {% for phase in chart.phases %}
             {% assign stage = stages[forloop.index0] %}
@@ -27,7 +28,13 @@
                 {% for row in rows %}
                 {% assign track = chart.tracks | where: 'id', row.track | first %}
                 {% capture description %}{{ row.name }}. {{ row.when }}.{% if row.spend %} ${{ row.spend }} estimate.{% endif %} {{ row.done }}{% endcapture %}
-                <div class="sg-row {{ track.color }}"><div class="sg-label">{{ row.name }}</div><div class="sg-cells">
+                <div class="sg-row {{ track.color }}"><div class="sg-label">{{ row.name }}</div>
+                    <div class="sg-mobile-detail">
+                        <p class="skygrid-meta">{{ row.when }} · {% case row.kind %}{% when 'buy' %}Purchase{% when 'gate' %}Readiness check{% else %}Work{% endcase %}</p>
+                        <p>{{ track.name }}</p>
+                        <p>{{ row.done }}</p>
+                        {% if row.spend %}<p>Estimated hardware cost: ${{ row.spend }}</p>{% endif %}
+                    </div><div class="sg-cells">
                     {% for n in (1..chart.periods) %}<i class="sg-line" aria-hidden="true" style="grid-column: {{ n }}"></i>{% endfor %}
                     <span class="sg-mark" data-kind="{{ row.kind }}" tabindex="0" role="img" aria-label="{{ description | strip | escape }}" style="grid-column: {{ row.from }} / span {{ row.span }}"></span>
                     {% if row.spend %}<span class="sg-price" style="grid-column: {{ row.from }}">${{ row.spend }}</span>{% endif %}
@@ -41,7 +48,7 @@
         <div class="sg-scroll" tabindex="0" role="region" aria-label="Timeline table">
             <table><caption>All timeline activities and demonstrations</caption><thead><tr><th scope="col">When</th><th scope="col">Item</th><th scope="col">Track</th><th scope="col">Type</th><th scope="col">Demonstration</th><th scope="col">Estimate</th></tr></thead><tbody>
                 {% for row in chart.rows %}{% assign track = chart.tracks | where: 'id', row.track | first %}
-                <tr><td>{{ row.when }}</td><td>{{ row.name }}</td><td>{{ track.name }}</td><td>{% case row.kind %}{% when 'buy' %}Purchase{% when 'gate' %}Readiness check{% else %}Work{% endcase %}</td><td>{{ row.done }}</td><td>{% if row.spend %}${{ row.spend }}{% else %}—{% endif %}</td></tr>
+                <tr><td data-label="Stage">{{ row.when }}</td><td data-label="Activity">{{ row.name }}</td><td data-label="Track">{{ track.name }}</td><td data-label="Type">{% case row.kind %}{% when 'buy' %}Purchase{% when 'gate' %}Readiness check{% else %}Work{% endcase %}</td><td data-label="Completion criteria">{{ row.done }}</td><td data-label="Estimate">{% if row.spend %}${{ row.spend }}{% else %}—{% endif %}</td></tr>
                 {% endfor %}
             </tbody></table>
         </div>
