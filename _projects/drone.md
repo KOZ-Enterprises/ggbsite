@@ -2,9 +2,8 @@
 layout: project
 skygrid_member: true
 title: "SkyBit"
-image: "/assets/imgs/project/drone2.png"
-description: "A custom quadcopter for exploring airframe design, embedded firmware and flight control."
-objective: "Build a custom quadcopter to learn flight control, as a separate branch of the SkyGrid autonomy path."
+card_image: "/assets/imgs/project/drone2.png"
+description: "A custom quadcopter concept for learning how flight control works."
 status: "dormant"
 status_detail: "Parked · optional flight-control branch"
 order: 8
@@ -18,12 +17,22 @@ tools:
   - name: "PlatformIO"
 ---
 
+<figure>
+  <figcaption><strong>Proposed flight-control loop</strong></figcaption>
+  <ol class="architecture-flow" aria-label="Proposed SkyBit flight-control loop">
+    <li><strong>Set a target</strong> The pilot sends a command by radio.</li>
+    <li><strong>Measure and compare</strong> The controller estimates the tilt from motion sensors and compares it with the target.</li>
+    <li><strong>Adjust and repeat</strong> The controller updates the motor outputs and checks the tilt again.</li>
+  </ol>
+</figure>
+
 ## Project Overview
 
-A custom-built quadcopter for learning airframe design, embedded firmware
-and flight control hands-on. I’ve parked this optional branch of
-[SkyGrid](/projects/ggskygrid/). The main autonomy path uses a Crazyflie
-for early physical flight, so it does not depend on this custom controller.
+I planned SkyBit as a hands-on flight-control branch of
+[SkyGrid]({{ '/projects/ggskygrid/' | relative_url }}). The main path starts
+with a Crazyflie for early physical flight. For SkyBit, I’d check the
+controller’s sensor readings and motor commands on the bench before
+assembling an airframe.
 
 The name is a *Tron* nod: Bit is Flynn's little hovering companion.
 If I return to the custom build, I’ll follow these milestones.
@@ -125,6 +134,7 @@ If I return to the custom build, I’ll follow these milestones.
 
 ## Connection to SkyFlies
 
-The rover's firmware, IMU and radio-link lessons carry into this custom
-flight-control project if I return to it. Swarm work builds on a checked
-planning core and repeatable single-aircraft missions.
+The firmware, IMU, and radio-link work on
+[GridRunner]({{ '/projects/rover/' | relative_url }}) is the groundwork I’d
+bring into SkyBit if I return to it. SkyFlies builds on a checked planning
+core and repeatable single-aircraft missions.

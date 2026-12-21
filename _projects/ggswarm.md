@@ -65,7 +65,7 @@ and messages from its neighbors to decide how to move.
 
 ## Roadmap & Development Phases
 
-<!-- markdownlint-disable MD033 MD046 -->
+<!-- markdownlint-disable MD046 -->
 <div class="roadmap-summary">
 <span class="roadmap-summary-item"><strong>Active</strong></span>
 <span class="roadmap-summary-sep">&middot;</span>
@@ -129,7 +129,7 @@ and messages from its neighbors to decide how to move.
 <p class="phase-details">ArduPilot outdoor drones, shared with the ggSkylight show platform.</p>
 </div>
 </div>
-<!-- markdownlint-enable MD033 MD046 -->
+<!-- markdownlint-enable MD046 -->
 
 ---
 

@@ -1,9 +1,8 @@
 ---
 layout: project
 title: "Gary Gigabytes"
-image: "/assets/imgs/ggbytes/ggbytes-card-2026-09.png"
-description: "A technical portfolio and a central hub for documenting my engineering journey."
-objective: "Develop a high-performance, responsive workstation for documenting CS and Engineering projects with a focus on modularity and technical aesthetics."
+card_image: "/assets/imgs/ggbytes/ggbytes-home-desktop.webp"
+description: "The Jekyll portfolio and engineering log I built to document my projects and coursework."
 status: "active"
 status_detail: "Engineering portfolio and research log"
 project-tag: "gary-gigabytes"
@@ -22,18 +21,28 @@ tools:
   - name: "Cloudflare"
 ---
 
+<figure>
+  <picture>
+    <source media="(max-width: 700px)" srcset="{{ '/assets/imgs/ggbytes/ggbytes-home-mobile.webp' | relative_url }}" width="390" height="788" />
+    <img src="{{ '/assets/imgs/ggbytes/ggbytes-home-desktop.webp' | relative_url }}" width="1200" height="900"
+         alt="Gary Gigabytes homepage with a blueprint-grid introduction, a Browse Projects button, and a SkyFlies feature." />
+  </picture>
+  <figcaption><strong>The current homepage.</strong> I put the project links and featured work ahead of the log. On phones the navigation collapses into a menu and the buttons stack.
+    <a href="{{ '/' | relative_url }}">Open the homepage</a>.
+  </figcaption>
+</figure>
+
 ## Project Overview
 
-This portfolio site serves as a central hub for documenting
-my engineering journey — from CS coursework at CSUMB to
-personal robotics and trading projects. Built with Jekyll
-and deployed on Google Cloud Run.
+I use the site to keep a record of what I’m building and what I learned
+along the way. Jekyll turns the same Markdown sources into project pages,
+course pages, and a dated log. The site runs on Google Cloud Run.
 
 ### Roadmap & Development Phases
 
 The site's architecture has evolved through the following technical milestones:
 
-<!-- markdownlint-disable MD033 MD046 -->
+<!-- markdownlint-disable MD046 -->
 <div class="roadmap-summary">
 <span class="roadmap-summary-item"><strong>Phase 8</strong> In Progress</span>
 <span class="roadmap-summary-sep">&middot;</span>
@@ -115,7 +124,7 @@ The site's architecture has evolved through the following technical milestones:
 <p class="phase-details">Ongoing additions of interactive engineering components, quality gates (geometry, dead-CSS, htmlproofer), and research notes.</p>
 </div>
 </div>
-<!-- markdownlint-enable MD033 MD046 -->
+<!-- markdownlint-enable MD046 -->
 
 ## Technical Architecture
 
@@ -140,12 +149,18 @@ were renamed into the next — rather than from a dated record.
 *Hobby Projects* and *BSCS Portfolio*, with a "Recent Updates" arrow list and
 quote-styled post cards.
 
-![First-generation site: a centered GGBYTES wordmark above a horizontal navigation bar](/assets/imgs/ggbytes/ggbytes-gen1.png)
+<figure>
+  <img src="{{ '/assets/imgs/ggbytes/ggbytes-gen1.png' | relative_url }}" width="985" height="647" loading="lazy"
+       alt="First-generation homepage with a centered GGBYTES wordmark, Hobby Projects and BSCS Portfolio tabs, and a Recent Updates list." />
+</figure>
 
 **Second generation.** Same centered shape, tightened type and spacing; the nav
 became *Projects* and *CSUMB*.
 
-![Second-generation site: centered wordmark with a refined horizontal navigation bar](/assets/imgs/ggbytes/ggbytes-gen2.png)
+<figure>
+  <img src="{{ '/assets/imgs/ggbytes/ggbytes-gen2.png' | relative_url }}" width="975" height="657" loading="lazy"
+       alt="Second-generation homepage with shorter Projects and CSUMB tabs below the centered wordmark." />
+</figure>
 
 **Current.** A left-aligned lockup with the G mark and a persistent navbar, an
 introduction band carrying the role kicker and headline, and a featured project
