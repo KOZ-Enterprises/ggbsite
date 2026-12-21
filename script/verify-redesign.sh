@@ -43,6 +43,7 @@ echo "== Task 3: home layout =="
 check  "intro band"          1 'class="intro-band"'      _site/index.html
 check  "intro kicker"        1 'ECS ANALYSIS ENGINEER'   _site/index.html
 check  "featured hero"       1 'class="feature-hero"'    _site/index.html
+check  "featured project image" 1 'class="feature-hero-img"' _site/index.html
 check  "status tag on hero"  1 'class="status-tag"'      _site/index.html
 check  "rule header"         1 'class="rule-header"'     _site/index.html
 check  "log rows"            3 'class="log-row"'         _site/index.html
@@ -61,5 +62,6 @@ echo "== Project logs =="
 check "SkyFlies retains its capstone update" 1 'Week 9 — Isaac Lab Integration and Brain Development' _site/projects/ggswarm/index.html
 absent "SkyBit excludes the SkyFlies capstone" 'Week 9 — Isaac Lab Integration and Brain Development' _site/projects/drone/index.html
 check "Smart Mirror retains entries matched by topic" 1 'Improved Smart Mirror Build' _site/projects/smartmirror/index.html
+check "Coursework retains the capstone image" 1 'class="capstone-media"' _site/csumb/index.html
 
 exit $fail

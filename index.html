@@ -22,9 +22,10 @@ title: Gary Gigabytes
 {% unless featured_project %}{% assign featured_project = site.projects | first %}{% endunless %}
 
 {% if featured_project %}
+{% assign featured_image = featured_project.image | default: featured_project.card_image %}
 <section class="feature-hero">
-    {% if featured_project.image %}
-    <img class="feature-hero-img" src="{{ featured_project.image | relative_url }}"
+    {% if featured_image %}
+    <img class="feature-hero-img" src="{{ featured_image | relative_url }}"
         alt="{{ featured_project.title }}" />
     {% endif %}
     <div class="feature-hero-body">

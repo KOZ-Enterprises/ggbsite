@@ -70,11 +70,63 @@
     margin: $space-3 0 $space-2;
 }
 
-.page-body img {
+.page-body img,
+.page-body video {
     max-width: 100%;
     height: auto;
     border: 1px solid $c-border;
     border-radius: $radius-surface;
+}
+
+.page-body figure {
+    margin: $space-3 0;
+
+    &:first-child { margin-top: 0; }
+
+    img,
+    video {
+        display: block;
+        box-sizing: border-box;
+    }
+
+    figcaption {
+        margin-top: $space-1;
+        font-size: $text-excerpt;
+        color: $c-body-dim;
+    }
+}
+
+.page-body .architecture-flow {
+    display: grid;
+    gap: $space-2;
+    max-width: 60ch;
+    margin: $space-3 0;
+    padding-left: $space-3;
+
+    li {
+        position: relative;
+        margin: 0;
+        padding: $space-1 $space-2;
+        border: 1px solid $c-border;
+        border-radius: $radius-surface;
+        background: $c-surface;
+
+        &::marker { color: $c-accent; }
+
+        & + li::before {
+            content: "";
+            position: absolute;
+            bottom: 100%;
+            left: $space-3;
+            height: $space-2;
+            border-left: 1px solid $c-border;
+        }
+    }
+
+    strong {
+        display: block;
+        color: $c-ink;
+    }
 }
 
 // ---- Embedded content guards -----------------------------------------------
