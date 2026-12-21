@@ -35,8 +35,8 @@ bottom, which links back. Live examples: `_projects/ggbleed.md`,
   (`...a lab rig.[^b10]`). It renders as `[n]`. Reuse the key for every
   citation of the same source; kramdown numbers by first use and adds one
   back-link per citation. Write footnotes only as `[^key]`, never as `<sup>`.
-- **Key:** a short lowercase slug: the source's ID where one exists (PackMind
-  IDs such as `b3` and `p5` on ggBleed/ggPack, matching that repo's own sources
+- **Key:** a short lowercase slug: the source's ID where one exists (Dropout ECS
+  IDs such as `b3` and `p5` on c0ldbleed, matching that repo's own sources
   file) or the method name (`gatv2`, `ppo`).
 - **List:** every definition sits at the very end of the file under a final
   `## References` heading, the page's last heading, in first-citation order.
@@ -47,7 +47,7 @@ bottom, which links back. Live examples: `_projects/ggbleed.md`,
     page relies on a specific value.
   - Link preference: DOI (`[doi:10.x/y](https://doi.org/10.x/y)`), then arXiv,
     then the publisher's or agency's official URL. Link only open, public
-    copies: no paywalled copy, local path or tailnet-only PackMind site.
+    copies: no paywalled copy, local path or tailnet-only Dropout ECS site.
 - **Verify before publishing:** resolve every DOI or URL and check title,
   authors, year, volume and pages against the record
   (`curl -sLH 'Accept: application/vnd.citationstyles.csl+json' https://doi.org/<doi>`).
@@ -73,6 +73,21 @@ carry most of the weight:
 
 Styles are dark-mode-first vanilla Sass with no frameworks.
 `script/dead-css.py --count` must report `0`; CI fails the build otherwise.
+
+## Visual review
+
+Use `$ui-ux-pro-max` for responsive and accessibility checks and `$gg-theme`
+for the site's visual conventions. Use `$frontend-design` when assessing layout
+or typography changes and `$gg-branding` for marks and favicons.
+
+- Inspect affected pages in a browser at desktop and phone widths. For
+  responsive changes, also sample the range between the mobile and nav breakpoints.
+- Check the order and visibility of key content, text wrapping, horizontal
+  overflow, keyboard focus, and the mobile menu. Check images in their actual
+  card and detail layouts for clipping, readable labels, and old names baked
+  into the artwork.
+- Report the pages and viewport widths checked, plus any reproducible issues.
+  Pair the visual review with the build and link checks below.
 
 ## Deploy
 

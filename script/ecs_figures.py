@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Site figures for the c0ldbleed project, drawn in the site palette.
 
-Runs against the live models, so re-run it when results change:
+Regenerate the figures from the local c0ldbleed checkout:
 
-  uv run --project ~/ggPack python script/ecs_figures.py
+  uv run --project ~/GridAir/c0ldbleed python script/ecs_figures.py
 
-ggPack's environment also installs ggBleed (editable path dependency), so one run covers both.
 The published plots use ggBleed db4914e and ggPack 5df0dc6.
 Writes the mission, validation, and card PNGs under assets/imgs/project/.
 """
@@ -16,9 +15,9 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from ggbleed.system.engine_bleed import EngineBleedPrecoolerSystem
-from ggbleed.system.flight_envelope import FlightMissionProfile
-from ggpack.validation import run_validation
+from c0ldbleed.bleed.system.engine_bleed import EngineBleedPrecoolerSystem
+from c0ldbleed.bleed.system.flight_envelope import FlightMissionProfile
+from c0ldbleed.pack.validation import run_validation
 from matplotlib import font_manager
 
 OUT = Path(__file__).resolve().parents[1] / "assets/imgs/project"
