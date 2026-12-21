@@ -3,6 +3,7 @@ layout: project
 title: "c0ldbleed"
 date: 2026-12-20
 card_image: "/assets/imgs/project/c0ldbleed-card.png"
+card_image_inset: true
 description: "Part of GridAir. I’m modeling how an airliner takes hot air from the engines and cools it for the cabin, using public sources."
 status: "semi-active"
 order: 4

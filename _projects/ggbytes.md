@@ -2,6 +2,7 @@
 layout: project
 title: "Gary Gigabytes"
 card_image: "/assets/imgs/ggbytes/ggbytes-home-desktop.webp"
+card_image_inset: true
 description: "The Jekyll portfolio and engineering log I built to document my projects and coursework."
 status: "active"
 status_detail: "Engineering portfolio and research log"

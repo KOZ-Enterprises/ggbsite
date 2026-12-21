@@ -2,6 +2,7 @@
 layout: project
 title: "Smart Mirror"
 card_image: "/assets/imgs/smartmirror/magicmirror_final_cropped.jpg?v=20261220"
+card_image_inset: true
 description: "A wall-mounted mirror that displays my clock, weather, and calendar from a Raspberry Pi."
 status: "shipped"
 status_detail: "Shipped · Production"
