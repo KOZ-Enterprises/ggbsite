@@ -1,7 +1,7 @@
 ---
 layout: project
 title: "Smart Mirror"
-card_image: "/assets/imgs/smartmirror/magicmirror_final_cropped.jpg"
+card_image: "/assets/imgs/smartmirror/magicmirror_final_cropped.jpg?v=20261220"
 description: "A wall-mounted mirror that displays my clock, weather, and calendar from a Raspberry Pi."
 status: "shipped"
 status_detail: "Shipped · Production"
@@ -18,7 +18,7 @@ tools:
 ---
 
 <figure>
-  <img src="{{ '/assets/imgs/smartmirror/magicmirror_final_cropped.jpg' | relative_url }}" width="3072" height="1991"
+  <img src="{{ '/assets/imgs/smartmirror/magicmirror_final_cropped.jpg?v=20261220' | relative_url }}" width="3072" height="1991"
        alt="Finished Smart Mirror showing a blue clock, calendar, and weather display through the reflective acrylic." />
   <figcaption><strong>The finished mirror.</strong> MagicMirror² runs on a Raspberry Pi 4. The monitor sits behind two-way acrylic so the display can show through the reflection.</figcaption>
 </figure>

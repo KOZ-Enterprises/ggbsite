@@ -1,7 +1,7 @@
 ---
 layout: project
 title: "Rectifier"
-card_image: "/assets/imgs/project/rectifier.svg"
+card_image: "/assets/imgs/project/rectifier.svg?v=20261220"
 description: "Using free data, can I build a strategy that beats buying and holding SPY after trading costs and taxes?"
 status: "active"
 status_detail: "Research in progress · Paper trading paused"

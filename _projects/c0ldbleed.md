@@ -24,11 +24,11 @@ tools:
 ## Bleed air over a reference flight
 
 <figure>
-  <img src="{{ '/assets/imgs/project/ggbleed-mission.png' | relative_url }}" width="1350" height="780" loading="lazy"
+  <img src="{{ '/assets/imgs/project/ggbleed-mission.png?v=20261220' | relative_url }}" width="1350" height="780" loading="lazy"
        alt="Line chart of simulated precooler outlet temperature by flight phase, with the control band and upper limits marked." />
   <figcaption>
     The simulated outlet stays in the control band during climb and cruise. It dips below the band at idle in descent.
-    <a href="{{ '/assets/imgs/project/ggbleed-mission.png' | relative_url }}">Open the full-size mission plot</a>.
+    <a href="{{ '/assets/imgs/project/ggbleed-mission.png?v=20261220' | relative_url }}">Open the full-size mission plot</a>.
   </figcaption>
 </figure>
 
@@ -38,11 +38,11 @@ the model, its checks against published limits, and the sources.
 ## Where the pack needs calibration
 
 <figure>
-  <img src="{{ '/assets/imgs/project/ggpack-validation.png' | relative_url }}" width="1350" height="990" loading="lazy"
+  <img src="{{ '/assets/imgs/project/ggpack-validation.png?v=20261220' | relative_url }}" width="1350" height="990" loading="lazy"
        alt="Pack model deviations from two published ground cases, plotted by station in multiples of tolerance. Most temperature results are below the reference values." />
   <figcaption>
     Four of 19 accuracy checks are within tolerance. The comparison shows which pack stations still run cold in the ground cases.
-    <a href="{{ '/assets/imgs/project/ggpack-validation.png' | relative_url }}">Open the full-size validation plot</a>.
+    <a href="{{ '/assets/imgs/project/ggpack-validation.png?v=20261220' | relative_url }}">Open the full-size validation plot</a>.
   </figcaption>
 </figure>
 

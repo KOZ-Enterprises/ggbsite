@@ -118,7 +118,7 @@ validation cases are catalogued in the research library and are the next phase.
 
 ## Results
 
-![Sensed precooler outlet temperature across the reference mission, against the published control band, temperature limit and overheat trip](/assets/imgs/project/ggbleed-mission.png)
+![Sensed precooler outlet temperature across the reference mission, against the published control band, temperature limit and overheat trip](/assets/imgs/project/ggbleed-mission.png?v=20261220)
 
 The sensed outlet temperature holds the published 390–440 °F band through climb and
 cruise[^b3] and dips below it at idle power in descent. It never reaches the temperature

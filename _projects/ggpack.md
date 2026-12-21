@@ -116,7 +116,7 @@ leak, are pinned as expected-failure tests so they stay visible.
 
 ## Results
 
-![Model deviation from the published ground cases, in multiples of the published tolerance, for each pack station](/assets/imgs/project/ggpack-validation.png)
+![Model deviation from the published ground cases, in multiples of the published tolerance, for each pack station](/assets/imgs/project/ggpack-validation.png?v=20261220)
 
 Each point is one published measurement, plotted as the model's deviation in multiples
 of the published tolerance.[^p19] Most stations run cold, some by more than ten
