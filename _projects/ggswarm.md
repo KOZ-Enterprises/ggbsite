@@ -19,6 +19,9 @@ tools:
   - name: "ArduPilot"
 resources:
   - name: "SkyFlies Repository"
+    link: "https://github.com/garykuepper/SkyFlies"
+    icon: "fa-brands fa-github"
+  - name: "Capstone Repository (ggSwarm)"
     link: "https://github.com/garykuepper/ggSwarm"
     icon: "fa-brands fa-github"
 ---
@@ -41,7 +44,7 @@ formation slots and checks proposed routes against separation and motion
 limits. The next test is to compare planned and simulated flight paths in
 CrazySim. The rover remains my main bench build.
 
-The [linked research repo](https://github.com/garykuepper/ggSwarm) tracks the
+The [linked research repo](https://github.com/garykuepper/SkyFlies) tracks the
 learned GATv2[^gatv2]/PPO[^ppo] policy from the capstone and work on decentralized
 coordination. I plan to benchmark that policy against the deterministic planner.
 Physical swarm work follows simulation and single-aircraft tests.
