@@ -6,22 +6,22 @@
 // =============================================================================
 
 // ---- Colour ----------------------------------------------------------------
-$c-bg:            #141818;  // page ground
-$c-surface:       #1a1e1e;  // cards, navbar, sidebar modules
-$c-surface-deep:  #0f1111;  // year headers, code blocks
-$c-surface-hover: #1e2323;  // card hover fill
-$c-border:        #2e4c5b;  // every 1px border
-$c-rule:          #1f2a2a;  // section hairlines
-$c-accent:        #64d5d2;  // primary teal
-$c-accent-hover:  #7fe3e0;
-$c-amber:         #ffb300;
-$c-blue:          #5bc0de;
-$c-ink:           #fafafa;
-$c-body:          #b9c4c4;
-$c-body-dim:      #9aa6a6;
-$c-muted:         #8a9696;
-$c-muted-alt:     #8ba3a3;
-$c-muted-low:     #7d8a8a;  // darkest permitted text colour
+$c-bg:            #141818 !default;  // page ground
+$c-surface:       #1a1e1e !default;  // cards, navbar, sidebar modules
+$c-surface-deep:  #0f1111 !default;  // year headers, code blocks
+$c-surface-hover: #1e2323 !default;  // card hover fill
+$c-border:        #2e4c5b !default;  // every 1px border
+$c-rule:          #1f2a2a !default;  // section hairlines
+$c-accent:        #64d5d2 !default;  // primary teal
+$c-accent-hover:  #7fe3e0 !default;
+$c-amber:         #ffb300 !default;
+$c-blue:          #5bc0de !default;
+$c-ink:           #fafafa !default;
+$c-body:          #b9c4c4 !default;
+$c-body-dim:      #9aa6a6 !default;
+$c-muted:         #8a9696 !default;
+$c-muted-alt:     #8ba3a3 !default;
+$c-muted-low:     #7d8a8a !default;  // darkest permitted text colour
 
 // ---- Type ------------------------------------------------------------------
 $font-display: "Chakra Petch", "Roboto", sans-serif;
