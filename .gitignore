@@ -140,3 +140,4 @@ fabric.properties
 
 # Playwright MCP snapshot/console logs
 .playwright-mcp/
+graphify-out/
