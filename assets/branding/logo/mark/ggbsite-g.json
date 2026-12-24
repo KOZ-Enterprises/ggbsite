@@ -1,0 +1,20 @@
+{
+  "name": "ggbsite G: bold capital G trace with an amber ringed terminal node",
+  "palette": "teal",
+  "trace": 15.625,
+  "paths": [
+    {
+      "d": "M87.5,20.3125 H34.375 A14.0625,14.0625 0 0 0 20.3125,34.375 V65.625 A14.0625,14.0625 0 0 0 34.375,79.6875 H75 A4.6875,4.6875 0 0 0 79.6875,75 V54.6875 A4.6875,4.6875 0 0 0 75,50 H52",
+      "color": "accent"
+    }
+  ],
+  "nodes": [
+    {
+      "x": 45,
+      "y": 50,
+      "r": 10.5,
+      "w": 7.5,
+      "color": "kicker"
+    }
+  ]
+}
