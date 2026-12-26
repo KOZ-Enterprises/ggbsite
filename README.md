@@ -16,6 +16,23 @@ I like my systems like I like my aircraft: modular, robust, and predictable. To 
 - **Visual Logic (Vanilla CSS):** No bloated frameworks here. I've handwritten the CSS to keep the "vibe" precise—a clean, dark-mode-first aesthetic that feels like a modern cockpit.
 - **Engine Room (Docker & Cloud Run):** The entire site is containerized. GitHub Actions build and deploy images on pushes to `main` after checks pass. A Global Load Balancer handles SSL termination and static IP management. Cloudflare sits in front for DNS and additional caching.
 
+## Using the brand mark and typography
+
+The brand mark and font tokens live in this repository so you can keep headers, favicons, and stylesheets consistent.
+
+- **Canonical mark spec:** `assets/branding/logo/mark/ggbsite-g.json` defines the bold teal capital `G` trace (`#64d5d2`, `$c-accent`) with an amber ringed terminal node (`#ffb300`, `$c-amber`).
+- **Mark and favicon assets:** Source exports live in `assets/branding/logo/mark/`, including `mark.svg` (framed icon), `mark-bare.svg` (unframed header mark), `mark-mono.svg`, `mark-bare-mono.svg`, `favicon-16.png`, `favicon-32.png`, `favicon-48.png`, `favicon.ico`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, and `sheet.png`.
+- **Root icon copies:** `_includes/nav.html` loads `/mark-bare.svg`, and `_includes/head.html` links `/favicon.ico`, `/favicon-32.png`, `/favicon.svg` (copied from `mark.svg`), and `/apple-touch-icon.png`. When you update the mark, copy those matching files from `assets/branding/logo/mark/` to the repository root so the served icons stay in sync.
+
+`_includes/head.html` loads four Google Fonts and maps them to Sass tokens in `_sass/_tokens.scss`:
+
+| Role | Font | Sass token | Usage |
+| --- | --- | --- | --- |
+| Brand wordmark | Audiowide (400) | `$font-brand` | Header `.nav-name` in `_sass/_nav.scss`, with teal `GARY` (`<em>`) and white `GIGABYTES` (`$c-ink`) |
+| Headings and display | Chakra Petch (600, 700) | `$font-display` | Section headings, display titles, and navigation links |
+| Body | Roboto (100-900, regular and italic) | `$font-body` | Long-form prose and default page text |
+| Labels and metadata | Roboto Mono (400, 500) | `$font-mono` | Captions, tags, dates, and tabular values |
+
 ## Where the Work Happens
 
 The site is carved into a few distinct zones:

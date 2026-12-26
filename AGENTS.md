@@ -72,13 +72,18 @@ carry most of the weight:
   No partial contains a bare `@media`.
 
 Styles are dark-mode-first vanilla Sass with no frameworks.
+`$font-brand` sets `Audiowide` weight `400` on `.nav-name` (`_sass/_nav.scss`),
+with teal `GARY` (`<em>`) and white `GIGABYTES`.
 `script/dead-css.py --count` must report `0`; CI fails the build otherwise.
 
 ## Visual review
 
-Use `$ui-ux-pro-max` for responsive and accessibility checks and `$gg-theme`
-for the site's visual conventions. Use `$frontend-design` when assessing layout
-or typography changes and `$gg-branding` for marks and favicons.
+Use `$ui-ux-pro-max` for responsive and accessibility checks and
+`$frontend-design` when assessing layout or typography changes. Follow the
+tokens in `_sass/_tokens.scss` and the canonical mark spec in
+`assets/branding/logo/mark/ggbsite-g.json` (keeping root copies
+`mark-bare.svg`, `favicon.svg`, `favicon-32.png`, `favicon.ico`, and
+`apple-touch-icon.png` matched to `assets/branding/logo/mark/`).
 
 - Inspect affected pages in a browser at desktop and phone widths. For
   responsive changes, also sample the range between the mobile and nav breakpoints.
