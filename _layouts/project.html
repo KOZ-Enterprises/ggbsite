@@ -88,7 +88,7 @@ Project detail page.
         {% endif %}
     </div>
 
-    <aside class="detail-side">
+    <aside class="detail-side" data-section-nav-slot="side">
         {% assign tech_list = page.tech_stack | default: page.tools %}
         {% if tech_list and tech_list.size > 0 %}
         <section class="side-module">
