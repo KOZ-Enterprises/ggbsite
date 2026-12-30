@@ -264,8 +264,28 @@ export function init(root) {
             return;
         }
 
-        const targets = collectTargets(main);
-        const preservedJump = jump && targets.includes(jump.target) ? jump : null;
+        const targets = collectTargets(main).map(target => ({
+            target,
+            label: labelForTarget(target),
+        }));
+        const preservedJump = jump && targets.some(item => item.target === jump.target)
+            ? jump
+            : null;
+        const unchanged = targets.length === entries.length
+            && targets.every((item, i) => (
+                entries[i].target === item.target && entries[i].label === item.label
+            ));
+
+        if (unchanged) {
+            if (entries.length >= 2) {
+                if (nav.hidden) nav.hidden = false;
+                jump = preservedJump;
+                updateActive();
+            } else {
+                nav.hidden = true;
+            }
+            return;
+        }
 
         runWithoutObserving(() => {
             clearChildren(list);
@@ -278,8 +298,7 @@ export function init(root) {
                 nav.hidden = true;
                 return;
             }
-            entries = targets.map((target, index) => {
-                const label = labelForTarget(target);
+            entries = targets.map(({ target, label }, index) => {
                 const button = root.createElement('button');
                 button.type = 'button';
                 button.setAttribute?.('type', 'button');
@@ -347,9 +366,8 @@ export function init(root) {
         setOpen(false);
     };
     const onFocusOut = event => {
-        if (!nav.contains?.(event.relatedTarget)) {
-            setOpen(false);
-        }
+        if (!event.relatedTarget || nav.contains?.(event.relatedTarget)) return;
+        setOpen(false);
     };
     const onRefreshEvent = () => refresh();
 
