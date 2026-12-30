@@ -202,9 +202,7 @@ export function init(root) {
         }
         if (index === -1) {
             const tops = entries.map(entry => entry.target.getBoundingClientRect().top + scrollY);
-            const compactOffset = !isWide()
-                ? Math.round(toggle.getBoundingClientRect?.().height || 0)
-                : 0;
+            const compactOffset = Math.round(toggle.getBoundingClientRect?.().height || 0);
             const threshold = scrollY + navOffset + compactOffset + ACTIVE_THRESHOLD_PADDING;
             const docHeight = root.documentElement?.scrollHeight ?? 0;
             const viewHeight = win?.innerHeight ?? 0;
@@ -229,7 +227,7 @@ export function init(root) {
             runWithoutObserving(() => {
                 const ref = originalNextSibling && originalNextSibling.parentNode === originalParent
                     ? originalNextSibling
-                    : null;
+                    : (originalNextSibling ? (originalParent.firstChild || null) : null);
                 originalParent.insertBefore(nav, ref);
             });
             setOpen(false);
@@ -368,8 +366,7 @@ export function init(root) {
 
     if (typeof win?.ResizeObserver === 'function') {
         resizeObserver = new win.ResizeObserver(() => {
-            updateNavOffset();
-            updateActive();
+            scheduleRefresh();
         });
         resizeObserver.observe(main);
     }
