@@ -75,6 +75,7 @@ Listed in manifest order: broad to specific, and load-bearing.
 | `_pages.scss` | used on exactly one page: `.registry`, `.xp-list`, and `.intro-actions` |
 | `_content.scss` | Markdown prose — `.page-body` descendants, `.mermaid` |
 | `_footer.scss` | `footer`, `.social-icons`, `.footer-mark` |
+| `_section-nav.scss` | `.section-nav` jump-to rail, sticky mobile bar, and slotted sidebar card |
 | `_utilities.scss` | standalone helpers, loaded last so they can override |
 
 Responsive rules live **with** their component, nested via `respond-to()`: a single mobile block at a 3,000-line file's end is what let the 768px gap hide.

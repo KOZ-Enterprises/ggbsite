@@ -1,0 +1,205 @@
+// =============================================================================
+// SECTION NAV
+// Shared jump-to rail on desktop (> 1024px), sticky dropdown bar on wide/mobile
+// (<= 1024px), and sidebar card inside [data-section-nav-slot="side"].
+//
+// Contains: .section-nav, .section-nav-label, .section-nav-toggle,
+//           .section-nav-list
+// =============================================================================
+
+@use "tokens" as *;
+
+#main:has(> .section-nav:not([hidden])) {
+    box-sizing: border-box;
+    width: 96%;
+    max-width: 1456px;
+    padding-right: 248px;
+
+    @include respond-to(wide) {
+        width: 90%;
+        max-width: 1200px;
+        padding-right: $space-1;
+    }
+
+    @include respond-to(mobile) {
+        width: auto;
+        padding: $space-3 20px;
+    }
+}
+
+#main:has(.section-nav:not([hidden])) :is([data-section-nav-label], .page-body h2, h2) {
+    scroll-margin-top: calc(var(--section-nav-top, 87px) + 24px);
+
+    @include respond-to(wide) {
+        scroll-margin-top: calc(var(--section-nav-top, 87px) + 56px);
+    }
+
+    @include respond-to(mobile) {
+        scroll-margin-top: calc(var(--section-nav-top, 69px) + 56px);
+    }
+}
+
+.section-nav {
+    position: sticky;
+    z-index: 20;
+    float: right;
+    width: 212px;
+    margin-right: -240px;
+    top: calc(var(--section-nav-top, 87px) + 24px);
+    background: $c-bg;
+
+    @include respond-to(wide) {
+        float: none;
+        width: auto;
+        margin-right: 0;
+        top: var(--section-nav-top, 87px);
+    }
+
+    @include respond-to(mobile) {
+        top: var(--section-nav-top, 69px);
+    }
+}
+
+.section-nav-label {
+    display: block;
+    margin: 0 0 $space-1 12px;
+    color: $c-muted;
+    font-family: $font-mono;
+    font-size: 12px;
+    line-height: 1.5;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+
+    @include respond-to(wide) {
+        display: none;
+    }
+}
+
+.section-nav-toggle {
+    display: none;
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid $c-border;
+    background: $c-surface;
+    color: $c-accent;
+    text-align: left;
+    padding: $space-1 12px;
+    cursor: pointer;
+    font-family: $font-display;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    &::before {
+        content: "\25B8";
+        margin-right: 8px;
+    }
+
+    &[aria-expanded="true"]::before {
+        content: "\25BE";
+    }
+
+    @include respond-to(wide) {
+        display: block;
+    }
+}
+
+.section-nav-toggle[aria-expanded="false"] + .section-nav-list {
+    @include respond-to(wide) {
+        display: none;
+    }
+}
+
+.section-nav-list {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    max-height: calc(100dvh - var(--section-nav-top, 87px) - 72px);
+    background: $c-bg;
+    border-left: 1px solid $c-border;
+
+    @include respond-to(wide) {
+        position: absolute;
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid $c-border;
+    }
+}
+
+.section-nav-list button {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-left: 3px solid transparent;
+    background: transparent;
+    text-align: left;
+    color: $c-body;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-family: $font-display;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+
+    &:hover {
+        color: $c-ink;
+        background: $c-surface;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $c-accent;
+        outline-offset: -2px;
+    }
+
+    &[aria-current] {
+        border-left-color: $c-accent;
+        color: $c-ink;
+        background: rgba($c-accent, 0.1);
+    }
+
+    @include respond-to(wide) {
+        padding: $space-1 12px;
+    }
+}
+
+[data-section-nav-slot="side"]:has(> .section-nav:not([hidden])) {
+    position: sticky;
+    top: calc(var(--section-nav-top, 87px) + 24px);
+    max-height: calc(100dvh - var(--section-nav-top, 87px) - 48px);
+    overflow-y: auto;
+
+    @include respond-to(wide) {
+        position: static;
+        max-height: none;
+        overflow: visible;
+    }
+}
+
+[data-section-nav-slot="side"] > .section-nav {
+    position: static;
+    float: none;
+    width: auto;
+    margin-right: 0;
+    background: $c-surface;
+    border: 1px solid $c-border;
+    border-radius: $radius-surface;
+    padding: $space-2;
+
+    .section-nav-label {
+        margin-left: 0;
+    }
+
+    .section-nav-list {
+        border-left: 1px solid $c-border;
+        background: transparent;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .section-nav-list button:not([aria-current]):hover {
+        background: $c-surface-hover;
+    }
+}
