@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="322" viewBox="0 0 600 322" font-family="Arial, sans-serif" fill="#fafafa" font-size="21">
+<rect width="600" height="322" rx="12" fill="#0f181c"/>
+<g stroke="#64d5d2" stroke-width="3" fill="none">
+<path d="M107 83V270H173M107 138H173M107 204H173"/>
+<path d="M163 130l10 8-10 8m0 50 10 8-10 8m0 50 10 8-10 8"/>
+<rect x="22" y="22" width="556" height="62" rx="9" fill="#183438"/></g>
+<text x="44" y="61" fill="#64d5d2" font-weight="bold">FreeCAD</text>
+<text x="198" y="61">Python builds the assembly</text>
+<g font-weight="bold"><text x="193" y="145">Slicer</text><text x="193" y="211">Gmsh + CalculiX</text><text x="193" y="277">OpenModelica</text></g>
+<g fill="#b9c4c4"><text x="382" y="145">Print paths</text><text x="382" y="211">Stress maps</text><text x="382" y="277">Bump response</text></g>
+</svg>
